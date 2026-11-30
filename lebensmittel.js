@@ -98,6 +98,13 @@ Apfelmus ungesüßt | Unsweetened apple sauce | Compota de manzana sin azúcar ;
 Fruchtmus-Quetschie | Fruit pouch | Bolsita de puré de fruta ; 60 ; 0.5 ; Beutel=90
 Grüne Papaya | Green papaya | Papaya verde ; 40 ; 0.6 ; Portion=200
 Maroni (roh) | Raw chestnuts | Castañas crudas ; 200 ; 2.5 ; Handvoll=60
+Litschis (Dose, im Sirup) | Canned lychees in syrup | Lichis en almíbar (lata) ; 75 ; 0.5 ; Stück=12 | Dose=425
+Litschis (frisch, geschält) | Fresh lychees (peeled) | Lichis frescos (pelados) ; 66 ; 0.8 ; Stück=10 | Handvoll=100
+Longan | Longan | Longan ; 60 ; 1.3 ; Stück=10
+Maracuja / Passionsfrucht | Passion fruit | Maracuyá ; 97 ; 2.2 ; Stück=20
+Kaki / Sharon | Persimmon | Caqui ; 70 ; 0.6 ; Stück=200
+Guave | Guava | Guayaba ; 68 ; 2.6 ; Stück=100
+Mango getrocknet (ungesüßt) | Dried mango (unsweetened) | Mango deshidratado (sin azúcar) ; 320 ; 2.5 ; Handvoll=30
 
 @Gemüse | Vegetables | Verduras ; 🥦
 Gurke | Cucumber | Pepino ; 12 ; 0.6 ; Stück=400 | Portion=100 | Scheibe=10
@@ -1384,6 +1391,19 @@ Skyr Pfirsich-Maracuja | Skyr peach passion fruit | Skyr melocotón maracuyá ; 
 Kokosjoghurt (vegan) | Coconut yoghurt (vegan) | Yogur de coco (vegano) ; 110 ; 1 ; Becher=150
 Joghurt-Drink Erdbeere | Strawberry yoghurt drink | Bebida de yogur de fresa ; 75 ; 3 ; Flasche=250
 Ayran (Flasche) | Ayran (bottle) | Ayran (botella) ; 35 ; 1.7 ; Flasche=250
+Milbona High Protein Pudding Schoko (Lidl) | Milbona high protein pudding chocolate (Lidl) | Milbona pudín proteico chocolate (Lidl) ; 75 ; 10 ; Becher=200
+Milbona High Protein Pudding Vanille (Lidl) | Milbona high protein pudding vanilla (Lidl) | Milbona pudín proteico vainilla (Lidl) ; 72 ; 10 ; Becher=200
+Arla Protein Pudding Schoko | Arla protein pudding chocolate | Arla pudín proteico chocolate ; 75 ; 10 ; Becher=200
+Ehrmann High Protein Pudding Kokos | Ehrmann high protein pudding coconut | Ehrmann pudín proteico coco ; 78 ; 10 ; Becher=200
+Ehrmann High Protein Joghurt Heidelbeere | Ehrmann high protein yoghurt blueberry | Ehrmann yogur proteico arándano ; 65 ; 10 ; Becher=200
+Ehrmann High Protein Quark Vanille | Ehrmann high protein quark vanilla | Ehrmann quark proteico vainilla ; 70 ; 12 ; Becher=200
+Müller Pro Joghurt Natur | Müller PRO yoghurt natural | Müller PRO yogur natural ; 55 ; 10 ; Becher=200
+Arla Protein Joghurt Erdbeer | Arla protein yoghurt strawberry | Arla yogur proteico fresa ; 62 ; 10 ; Becher=200
+Arla Protein Quark Vanille | Arla protein quark vanilla | Arla quark proteico vainilla ; 68 ; 12 ; Becher=200
+Milbona High Protein Quark (Lidl) | Milbona high protein quark (Lidl) | Milbona quark proteico (Lidl) ; 65 ; 12 ; Becher=200
+Milbona Skyr Drink (Lidl) | Milbona skyr drink (Lidl) | Milbona bebida de skyr (Lidl) ; 60 ; 6 ; Flasche=350
+Protein-Grießpudding (Eigenmarke) | Protein semolina pudding (store brand) | Sémola proteica (marca blanca) ; 80 ; 10 ; Becher=200
+Protein-Milchreis (Becher) | Protein rice pudding (cup) | Arroz con leche proteico (vasito) ; 90 ; 10 ; Becher=200
 
 @Wurst, Fleisch & Fisch | Meat, cold cuts & fish | Embutidos, carne y pescado ; 🥓
 Rauchwurst (Rookworst) | Smoked sausage (rookworst) | Salchicha ahumada (rookworst) ; 300 ; 13 ; Stück=275 | Scheibe=15
@@ -2251,6 +2271,96 @@ Oreo Bites (mit Schoko überzogen) | Oreo bites | Oreo bites ; 520 ; 5 ; Beutel=
 Oreo Golden Creme | Oreo golden creme | Oreo golden ; 475 ; 4.5 ; Stück=11
 Biscoff Brotaufstrich Crunchy | Biscoff spread crunchy | Biscoff crema crujiente ; 580 ; 3 ; EL=15
 Nutella Plant-Based | Nutella plant-based | Nutella vegetal ; 540 ; 6 ; EL=15
+Shortbread (Butterkekse, schottisch) | Shortbread (Scottish butter biscuits) | Shortbread (galletas escocesas de mantequilla) ; 520 ; 6 ; Stück=18 | Packung=150
+Walkers Shortbread Fingers | Walkers shortbread fingers | Walkers shortbread fingers ; 525 ; 5.5 ; Stück=20 | Packung=150
+Walkers Shortbread Rounds | Walkers shortbread rounds | Walkers shortbread redondas ; 525 ; 5.5 ; Stück=13
+Walkers Shortbread Chocolate Chip | Walkers shortbread chocolate chip | Walkers shortbread con chocolate ; 520 ; 5.5 ; Stück=13
+Millionaire's Shortbread (Karamell-Schnitte) | Millionaire's shortbread | Millionaire's shortbread ; 500 ; 4.5 ; Stück=50
+Schaumkuss / Schokokuss | Chocolate-coated marshmallow | Beso de chocolate (merengue) ; 390 ; 3 ; Stück=20
+Super Dickmann's Schokoküsse | Super Dickmann's chocolate marshmallows | Super Dickmann's besos de chocolate ; 395 ; 3.5 ; Stück=28
+Schaumkuss weiß (weiße Schokolade) | White chocolate marshmallow kiss | Beso de chocolate blanco ; 400 ; 3 ; Stück=20
+Schaumkuss-Brötchen (Schaumkuss im Brötchen) | Marshmallow kiss in a bread roll | Panecillo con beso de chocolate ; 300 ; 6 ; Stück=75
+Kartoffelchips Paprika | Paprika crisps | Patatas fritas de pimentón ; 530 ; 6 ; Handvoll=25 | Tüte=175
+Kartoffelchips gesalzen | Salted crisps | Patatas fritas saladas ; 540 ; 6 ; Handvoll=25 | Tüte=175
+Kartoffelchips Salt & Vinegar | Salt & vinegar crisps | Patatas fritas sal y vinagre ; 520 ; 6 ; Handvoll=25 | Tüte=175
+Kartoffelchips Sour Cream & Onion | Sour cream & onion crisps | Patatas fritas crema agria y cebolla ; 530 ; 6 ; Handvoll=25 | Tüte=175
+Lay's Oven Baked Paprika | Lay's oven baked paprika | Lay's al horno pimentón ; 440 ; 6 ; Handvoll=25 | Tüte=150
+Funny-frisch Chipsfrisch gesalzen | Funny-frisch Chipsfrisch salted | Funny-frisch Chipsfrisch saladas ; 540 ; 6 ; Handvoll=25 | Tüte=175
+Funny-frisch Ofen Chips Paprika | Funny-frisch oven chips paprika | Funny-frisch chips al horno pimentón ; 445 ; 7 ; Handvoll=25 | Tüte=125
+Chio Chips Red Paprika | Chio chips red paprika | Chio chips pimentón rojo ; 530 ; 6 ; Handvoll=25 | Tüte=175
+Crunchips Paprika | Crunchips paprika | Crunchips pimentón ; 525 ; 6 ; Handvoll=25 | Tüte=175
+Kelly's Chips Paprika | Kelly's crisps paprika | Kelly's patatas pimentón ; 530 ; 6 ; Handvoll=25 | Tüte=150
+Kelly's Chips Classic gesalzen | Kelly's crisps classic salted | Kelly's patatas clásicas saladas ; 540 ; 6 ; Handvoll=25 | Tüte=150
+Kettle Chips Sea Salt | Kettle chips sea salt | Kettle chips sal marina ; 505 ; 6.5 ; Handvoll=25 | Tüte=150
+Tyrrells Chips Sea Salt | Tyrrells crisps sea salt | Tyrrells patatas sal marina ; 500 ; 6 ; Handvoll=25 | Tüte=150
+Tortilla Chips gesalzen | Salted tortilla chips | Tortilla chips saladas ; 490 ; 7 ; Handvoll=25 | Tüte=200
+Tortilla Chips Chili | Chili tortilla chips | Tortilla chips con chile ; 490 ; 7 ; Handvoll=25 | Tüte=200
+Popcorn gesalzen (fertig) | Salted popcorn (ready) | Palomitas saladas ; 470 ; 9 ; Handvoll=15 | Tüte=100
+Popcorn süß (fertig) | Sweet popcorn (ready) | Palomitas dulces ; 440 ; 5 ; Handvoll=15 | Tüte=100
+Popcorn (Mikrowelle, gesalzen) | Microwave popcorn salted | Palomitas microondas saladas ; 480 ; 8 ; Beutel=90
+Erdnussflips (ultrafrisch) | Peanut puffs (Erdnussflips) | Gusanitos de cacahuete ; 520 ; 14 ; Handvoll=20 | Tüte=200
+Pom-Bär Original | Pom-Bär original | Pom-Bär original ; 520 ; 4 ; Handvoll=20 | Tüte=75
+Bugles Nacho Cheese | Bugles nacho cheese | Bugles queso nacho ; 520 ; 5 ; Handvoll=20 | Tüte=95
+Salzbrezeln (Mini) | Mini pretzels | Mini pretzels ; 390 ; 10 ; Handvoll=25
+Cracker (gesalzen, TUC-Art) | Salted crackers | Galletas saladas (crackers) ; 485 ; 7.5 ; Stück=4
+Nussmischung geröstet & gesalzen | Roasted salted mixed nuts | Frutos secos tostados y salados ; 620 ; 20 ; Handvoll=30
+Erdnüsse geröstet & gesalzen | Roasted salted peanuts | Cacahuetes tostados y salados ; 610 ; 26 ; Handvoll=30
+Cashewkerne geröstet | Roasted cashews | Anacardos tostados ; 590 ; 18 ; Handvoll=30
+Pistazien geröstet & gesalzen | Roasted salted pistachios | Pistachos tostados y salados ; 590 ; 21 ; Handvoll=30
+Reiswaffeln Schoko (Vollmilch) | Milk chocolate rice cakes | Tortitas de arroz con chocolate con leche ; 480 ; 7 ; Stück=17
+Reiswaffeln Joghurt | Yoghurt rice cakes | Tortitas de arroz con yogur ; 490 ; 6 ; Stück=17
+Maiswaffeln | Corn cakes | Tortitas de maíz ; 385 ; 8 ; Stück=7
+Corny Nussvoll | Corny nut | Corny frutos secos ; 480 ; 8 ; Riegel=24
+Corny Banane-Schoko | Corny banana chocolate | Corny plátano y chocolate ; 430 ; 6 ; Riegel=25
+Barebells Proteinriegel Salty Peanut | Barebells protein bar salty peanut | Barebells barrita proteica cacahuete salado ; 360 ; 27 ; Riegel=55
+Barebells Proteinriegel Cookies & Cream | Barebells protein bar cookies & cream | Barebells barrita proteica cookies & cream ; 360 ; 36 ; Riegel=55
+ESN Designer Bar Crunchy | ESN Designer Bar crunchy | ESN Designer Bar crunchy ; 360 ; 35 ; Riegel=45
+Weingummi Cola-Fläschchen | Cola bottle gummies | Gominolas botellas de cola ; 345 ; 6 ; Handvoll=30
+Saure Zungen | Sour gummy strips | Lenguas ácidas ; 350 ; 3 ; Stück=5
+Mochi (Matcha) | Matcha mochi | Mochi de matcha ; 250 ; 4 ; Stück=40
+Turkish Delight / Lokum | Turkish delight | Delicia turca (lokum) ; 350 ; 0.5 ; Stück=12
+Halva (Sesam) | Sesame halva | Halva de sésamo ; 520 ; 12 ; Stück=30
+Quest Protein Chips Nacho Cheese | Quest protein chips nacho cheese | Quest chips proteicas queso nacho ; 440 ; 59 ; Tüte=32
+Quest Protein Chips BBQ | Quest protein chips BBQ | Quest chips proteicas barbacoa ; 440 ; 59 ; Tüte=32
+Myprotein Protein Pops Sour Cream | Myprotein protein pops sour cream | Myprotein protein pops crema agria ; 400 ; 40 ; Tüte=30
+Protein-Chips (Soja/Erbse, Paprika) | Protein crisps (soy/pea, paprika) | Chips proteicas (soja/guisante, pimentón) ; 430 ; 40 ; Tüte=40
+Protein-Chips (Eigenmarke Lidl/Aldi) | Protein crisps (store brand) | Chips proteicas (marca blanca) ; 440 ; 35 ; Tüte=50
+Linsen-Chips mit Protein | Lentil protein crisps | Chips de lenteja proteicas ; 440 ; 22 ; Tüte=75
+Protein-Puffs / Protein-Crispies | Protein puffs / crispies | Puffs / crispies proteicos ; 390 ; 60 ; Handvoll=20 | Tüte=100
+Barebells Proteinriegel Caramel Cashew | Barebells protein bar caramel cashew | Barebells barrita proteica caramelo anacardo ; 360 ; 36 ; Riegel=55
+Barebells Proteinriegel Hazelnut Nougat | Barebells protein bar hazelnut nougat | Barebells barrita proteica avellana turrón ; 360 ; 36 ; Riegel=55
+Barebells Proteinriegel White Chocolate Almond | Barebells protein bar white choc almond | Barebells barrita proteica chocolate blanco almendra ; 360 ; 36 ; Riegel=55
+Barebells Soft Bar Caramel Choco | Barebells soft bar caramel choco | Barebells soft bar caramelo chocolate ; 370 ; 28 ; Riegel=55
+ESN Designer Bar Hazelnut | ESN Designer Bar hazelnut | ESN Designer Bar avellana ; 360 ; 35 ; Riegel=45
+ESN Designer Bar Salty Peanut | ESN Designer Bar salty peanut | ESN Designer Bar cacahuete salado ; 360 ; 35 ; Riegel=45
+ESN Protein Cookie Chocolate Chip | ESN protein cookie chocolate chip | ESN galleta proteica chocolate ; 420 ; 30 ; Stück=60
+Quest Bar Cookies & Cream | Quest bar cookies & cream | Quest barrita cookies & cream ; 350 ; 35 ; Riegel=60
+Quest Bar Chocolate Chip Cookie Dough | Quest bar chocolate chip cookie dough | Quest barrita cookie dough ; 350 ; 35 ; Riegel=60
+Powerbar Protein Plus 30 % Schoko | Powerbar Protein Plus 30 % chocolate | Powerbar Protein Plus 30 % chocolate ; 370 ; 30 ; Riegel=55
+Snickers Hi Protein | Snickers Hi Protein | Snickers Hi Protein ; 390 ; 35 ; Riegel=55
+Mars Hi Protein | Mars Hi Protein | Mars Hi Protein ; 370 ; 34 ; Riegel=59
+Bounty Hi Protein | Bounty Hi Protein | Bounty Hi Protein ; 390 ; 30 ; Riegel=52
+Twix Protein | Twix protein | Twix proteína ; 410 ; 25 ; Riegel=50
+Weider 32 % Protein Bar | Weider 32 % protein bar | Weider barrita 32 % proteína ; 360 ; 32 ; Riegel=60
+Myprotein Layered Protein Bar | Myprotein layered protein bar | Myprotein barrita proteica de capas ; 350 ; 30 ; Riegel=60
+Misfits Vegan Protein Bar | Misfits vegan protein bar | Misfits barrita proteica vegana ; 370 ; 33 ; Riegel=45
+Nature Valley Protein Peanut & Chocolate | Nature Valley protein peanut & chocolate | Nature Valley protein cacahuete y chocolate ; 480 ; 25 ; Riegel=40
+Corny Protein Schoko | Corny protein chocolate | Corny protein chocolate ; 420 ; 30 ; Riegel=45
+Crownfield Proteinriegel (Lidl) | Crownfield protein bar (Lidl) | Crownfield barrita proteica (Lidl) ; 380 ; 30 ; Riegel=45
+Proteinriegel (Eigenmarke dm/Rossmann) | Protein bar (drugstore brand) | Barrita proteica (marca droguería) ; 370 ; 30 ; Riegel=45
+Lenny & Larry's Complete Cookie | Lenny & Larry's Complete Cookie | Lenny & Larry's Complete Cookie ; 400 ; 14 ; Stück=113
+Myprotein Protein Cookie | Myprotein protein cookie | Myprotein galleta proteica ; 420 ; 35 ; Stück=75
+Quest Protein Cookie | Quest protein cookie | Quest galleta proteica ; 420 ; 25 ; Stück=59
+Protein-Kekse (Eigenmarke) | Protein biscuits (store brand) | Galletas proteicas (marca blanca) ; 430 ; 25 ; Stück=12
+Myprotein Protein Brownie | Myprotein protein brownie | Myprotein brownie proteico ; 380 ; 33 ; Stück=75
+Protein-Muffin (Fertig) | Protein muffin (ready) | Muffin proteico (listo) ; 330 ; 20 ; Stück=60
+Protein-Waffel | Protein wafer | Gofre proteico ; 450 ; 30 ; Stück=40
+Protein-Kuchen (selbst gebacken, mit Whey) | Protein cake (homemade with whey) | Bizcocho proteico (casero con whey) ; 260 ; 18 ; Stück=80
+Protein-Backmischung Brownie (zubereitet) | Protein brownie mix (prepared) | Mezcla brownie proteico (preparado) ; 300 ; 22 ; Stück=60
+Protein-Pancakes (Mix, zubereitet) | Protein pancakes (mix, prepared) | Tortitas proteicas (mezcla, preparadas) ; 190 ; 18 ; Stück=50
+Protein-Eis Vanille | Protein ice cream vanilla | Helado proteico vainilla ; 110 ; 9 ; Becher=500 | Kugel=60
+Protein-Eis Schoko | Protein ice cream chocolate | Helado proteico chocolate ; 115 ; 9 ; Becher=500 | Kugel=60
+Protein-Fruchtgummi | Protein gummies | Gominolas proteicas ; 320 ; 30 ; Tüte=50
 
 @Getränke | Drinks | Bebidas ; 🥤
 Coca-Cola | Coca-Cola | Coca-Cola ; 42 ; 0 ; Glas=250 | Dose=330 | Flasche=500
@@ -2666,6 +2776,52 @@ Spezi / Mezzo Mix | Cola-orange mix | Cola con naranja ; 42 ; 0 ; Glas=330
 Club Mate | Club-Mate | Club-Mate ; 20 ; 0 ; Flasche=500
 Eistee Pfirsich (Lipton) | Lipton peach iced tea | Té helado melocotón Lipton ; 28 ; 0 ; Glas=330 | Flasche=1500
 Rauch Eistee Zitrone | Rauch lemon iced tea | Té helado limón Rauch ; 30 ; 0 ; Dose=355
+Mango Lassi (Flasche, fertig) | Mango lassi (bottled) | Mango lassi (botella) ; 85 ; 2.8 ; Flasche=250 | Glas=200
+Mango Lassi (Restaurant) | Mango lassi (restaurant) | Mango lassi (restaurante) ; 110 ; 3 ; Glas=300
+Salziger Lassi | Salted lassi | Lassi salado ; 45 ; 3 ; Glas=300
+Litschi-Saft (Asia, Dose) | Lychee juice drink (can) | Bebida de lichi (lata) ; 55 ; 0 ; Dose=330
+Bubble Tea Milchtee (Tapioka) | Bubble tea milk tea (tapioca) | Bubble tea té con leche (tapioca) ; 70 ; 0.8 ; Becher=500
+Bubble Tea Fruchttee (Popping Boba) | Bubble tea fruit tea (popping boba) | Bubble tea afrutado (popping boba) ; 50 ; 0.1 ; Becher=500
+Matcha Latte (Hafermilch) | Matcha latte (oat milk) | Matcha latte (bebida de avena) ; 55 ; 1 ; Becher=300
+Eistee Pfirsich | Peach iced tea | Té helado de melocotón ; 28 ; 0 ; Glas=250 | Flasche=500
+Eistee Zitrone | Lemon iced tea | Té helado de limón ; 27 ; 0 ; Glas=250 | Flasche=500
+Ehrmann High Protein Drink Vanille | Ehrmann high protein drink vanilla | Ehrmann bebida proteica vainilla ; 60 ; 8 ; Flasche=250
+Ehrmann High Protein Drink Erdbeer | Ehrmann high protein drink strawberry | Ehrmann bebida proteica fresa ; 60 ; 8 ; Flasche=250
+Müller Pro High Protein Drink Schoko | Müller PRO high protein drink chocolate | Müller PRO bebida proteica chocolate ; 62 ; 8 ; Flasche=400
+Arla Protein Milchdrink Schoko | Arla protein milk drink chocolate | Arla bebida láctea proteica chocolate ; 60 ; 8 ; Flasche=479
+Arla Protein Milchdrink Banane | Arla protein milk drink banana | Arla bebida láctea proteica plátano ; 58 ; 8 ; Flasche=479
+Barebells Protein Milkshake Schoko | Barebells protein milkshake chocolate | Barebells batido proteico chocolate ; 54 ; 9.6 ; Packung=330
+Barebells Protein Milkshake Vanille | Barebells protein milkshake vanilla | Barebells batido proteico vainilla ; 54 ; 9.6 ; Packung=330
+Barebells Protein Milkshake Salted Caramel | Barebells protein milkshake salted caramel | Barebells batido proteico caramelo salado ; 54 ; 9.6 ; Packung=330
+Oh! Protein Drink Schoko | Oh! protein drink chocolate | Oh! bebida proteica chocolate ; 60 ; 8 ; Flasche=250
+Alpro Protein Drink Schoko (vegan) | Alpro protein drink chocolate (vegan) | Alpro bebida proteica chocolate (vegana) ; 65 ; 5 ; Packung=250
+Powerbar Protein Plus Shake | Powerbar Protein Plus shake | Powerbar Protein Plus batido ; 60 ; 6.5 ; Flasche=330
+Weider Protein Shake (fertig) | Weider protein shake (ready) | Weider batido proteico (listo) ; 58 ; 8 ; Flasche=250
+Milbona High Protein Drink (Lidl) | Milbona high protein drink (Lidl) | Milbona bebida proteica (Lidl) ; 60 ; 8 ; Flasche=330
+Protein-Milchdrink (Eigenmarke Aldi/Hofer) | Protein milk drink (Aldi store brand) | Bebida proteica (marca Aldi) ; 60 ; 8 ; Flasche=330
+REWE Beste Wahl High Protein Drink | REWE Beste Wahl high protein drink | REWE Beste Wahl bebida proteica ; 60 ; 8 ; Flasche=330
+YFood Trinkmahlzeit Classic Choco | YFood drink meal classic choco | YFood comida bebible chocolate ; 100 ; 6.3 ; Flasche=500
+YFood Trinkmahlzeit Vanilla | YFood drink meal vanilla | YFood comida bebible vainilla ; 100 ; 6.3 ; Flasche=500
+Huel Ready-to-drink Schoko | Huel ready-to-drink chocolate | Huel listo para beber chocolate ; 80 ; 4.5 ; Flasche=500
+Whey-Shake mit Wasser (30 g Pulver) | Whey shake with water (30 g powder) | Batido de whey con agua (30 g polvo) ; 38 ; 7.5 ; Shaker=330
+Whey-Shake mit Milch 1,5 % (30 g Pulver) | Whey shake with 1.5 % milk (30 g powder) | Batido de whey con leche 1,5 % (30 g polvo) ; 80 ; 9.5 ; Shaker=330
+More Nutrition Chunky Flavour (mit Wasser) | More Nutrition Chunky Flavour (with water) | More Nutrition Chunky Flavour (con agua) ; 38 ; 7.5 ; Shaker=330
+ESN Designer Whey (mit Wasser) | ESN Designer Whey (with water) | ESN Designer Whey (con agua) ; 38 ; 7.5 ; Shaker=330
+Myprotein Impact Whey (mit Wasser) | Myprotein Impact Whey (with water) | Myprotein Impact Whey (con agua) ; 36 ; 7 ; Shaker=330
+Clear Whey Eistee Pfirsich (zubereitet) | Clear whey peach iced tea (prepared) | Clear whey té helado melocotón (preparado) ; 20 ; 4.5 ; Shaker=500
+Clear Whey Eistee Zitrone (zubereitet) | Clear whey lemon iced tea (prepared) | Clear whey té helado limón (preparado) ; 20 ; 4.5 ; Shaker=500
+Myprotein Clear Whey Isolate (zubereitet) | Myprotein Clear Whey Isolate (prepared) | Myprotein Clear Whey Isolate (preparado) ; 20 ; 4.5 ; Shaker=500
+Protein-Eistee (fertig, Flasche) | Protein iced tea (ready, bottle) | Té helado proteico (listo, botella) ; 20 ; 4 ; Flasche=500
+Protein-Wasser (Flasche) | Protein water (bottle) | Agua proteica (botella) ; 16 ; 4 ; Flasche=500
+Lipton Ice Tea Peach | Lipton Ice Tea peach | Lipton Ice Tea melocotón ; 19 ; 0 ; Flasche=500 | Glas=250
+Lipton Ice Tea Lemon | Lipton Ice Tea lemon | Lipton Ice Tea limón ; 19 ; 0 ; Flasche=500 | Glas=250
+Lipton Ice Tea Zero Peach | Lipton Ice Tea zero peach | Lipton Ice Tea zero melocotón ; 1 ; 0 ; Flasche=500
+Fuze Tea Pfirsich-Hibiskus | Fuze Tea peach hibiscus | Fuze Tea melocotón e hibisco ; 19 ; 0 ; Flasche=400
+Fuze Tea Zitrone-Zitronengras | Fuze Tea lemon lemongrass | Fuze Tea limón y limoncillo ; 19 ; 0 ; Flasche=400
+Pfanner Eistee Pfirsich | Pfanner iced tea peach | Pfanner té helado melocotón ; 30 ; 0 ; Packung=500 | Glas=250
+Pfanner Grüner Tee Kaktusfeige | Pfanner green tea prickly pear | Pfanner té verde higo chumbo ; 24 ; 0 ; Packung=500
+Arizona Green Tea mit Honig | Arizona green tea with honey | Arizona té verde con miel ; 28 ; 0 ; Dose=500
+Eistee Pfirsich (Eigenmarke, Tetrapack) | Peach iced tea (store brand, carton) | Té helado melocotón (marca blanca) ; 25 ; 0 ; Packung=1500 | Glas=250
 
 @Frühstück & Müsli | Breakfast & cereal | Desayuno y cereales ; 🥣
 Haferflocken | Oats | Copos de avena ; 370 ; 13.5 ; EL=10 | Portion=50
@@ -2741,6 +2897,13 @@ Brandt Zwieback | Brandt rusks | Biscotes Brandt ; 400 ; 10 ; Stück=10
 Leicht & Cross | Leicht & Cross crispbread | Leicht & Cross ; 380 ; 11 ; Scheibe=7
 Bonne Maman Konfitüre | Bonne Maman jam | Mermelada Bonne Maman ; 240 ; 0.5 ; TL=8 | EL=20
 Zentis Konfitüre | Zentis jam | Mermelada Zentis ; 250 ; 0.4 ; TL=8 | EL=20
+Protein-Müsli | Protein muesli | Muesli proteico ; 380 ; 30 ; Portion=50
+Protein-Granola | Protein granola | Granola proteica ; 420 ; 28 ; Portion=50
+Protein-Porridge (Mix) | Protein porridge (mix) | Porridge proteico (mezcla) ; 370 ; 30 ; Portion=60
+Protein-Brot (Low Carb) | Protein bread (low carb) | Pan proteico (bajo en carbohidratos) ; 260 ; 24 ; Scheibe=50
+Protein-Brötchen | Protein roll | Panecillo proteico ; 270 ; 22 ; Stück=70
+Protein-Aufstrich Haselnuss | Protein hazelnut spread | Crema proteica de avellana ; 440 ; 20 ; EL=15
+Protein-Nudeln (Linsen/Erbsen, roh) | Protein pasta (lentil/pea, dry) | Pasta proteica (lenteja/guisante, cruda) ; 340 ; 25 ; Portion=80
 
 @Soßen & Dips | Sauces & dips | Salsas ; 🥫
 Ketchup | Ketchup | Kétchup ; 110 ; 1.2 ; EL=15
@@ -3088,6 +3251,18 @@ Maismehl (vorgekocht, für Arepas) | Pre-cooked corn flour (for arepas) | Harina
 Chipotle in Adobo | Chipotle in adobo | Chipotle en adobo ; 90 ; 1.5 ; EL=15
 Hartweizengrieß | Semolina | Sémola de trigo duro ; 350 ; 12 ; EL=12
 Blätterteig | Puff pastry | Hojaldre ; 400 ; 6 ; Rolle=275
+Tahini (Sesammus) | Tahini (sesame paste) | Tahini (pasta de sésamo) ; 600 ; 18 ; EL=15
+Kokosmilch light | Light coconut milk | Leche de coco light ; 75 ; 0.8 ; Dose=400 | EL=15
+Fischsauce | Fish sauce | Salsa de pescado ; 35 ; 5 ; TL=6 | EL=18
+Panko (Paniermehl) | Panko breadcrumbs | Pan rallado panko ; 370 ; 11 ; EL=8
+Leinsamen geschrotet | Ground flaxseed | Linaza molida ; 530 ; 18 ; EL=10
+Hanfsamen geschält | Hulled hemp seeds | Semillas de cáñamo peladas ; 590 ; 31 ; EL=10
+Erythrit (Zuckerersatz) | Erythritol (sweetener) | Eritritol (edulcorante) ; 0 ; 0 ; TL=4 | EL=12
+Xylit / Birkenzucker | Xylitol (birch sugar) | Xilitol (azúcar de abedul) ; 240 ; 0 ; TL=4 | EL=12
+Proteinpulver Vanille (Whey) | Vanilla whey protein powder | Proteína whey vainilla (polvo) ; 380 ; 75 ; Messlöffel=30
+Proteinpulver vegan (Erbse/Reis) | Vegan protein powder (pea/rice) | Proteína vegana en polvo (guisante/arroz) ; 380 ; 72 ; Messlöffel=30
+Kakaonibs | Cacao nibs | Nibs de cacao ; 600 ; 13 ; EL=10
+Backkakao (stark entölt) | Cocoa powder (low fat) | Cacao en polvo desgrasado ; 355 ; 27 ; EL=7
 
 @Gewürze & Kräuter | Spices & herbs | Especias y hierbas ; 🌿
 Salz | Salt | Sal ; 0 ; 0 ; Prise=0.5 | TL=6

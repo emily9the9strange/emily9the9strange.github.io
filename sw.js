@@ -2,10 +2,10 @@
 // Speichert nur die App-Dateien zwischen, damit die App offline läuft.
 // Es werden KEINE Nutzerdaten gesendet: alle Eingaben bleiben im Speicher des Geräts.
 // Bei jedem Update der App: VERSION erhöhen, dann holen sich die Geräte die neue Version.
-const VERSION = "nuvio-v53";
+const VERSION = "nuvio-v59";
 const FILES = ["./", "index.html", "manifest.webmanifest", "datenschutz.html",
   "freezit-192.png", "freezit-512.png", "freezit-maskable-192.png", "freezit-maskable-512.png", "freezit-180.png", "freezit-32.png",
-  "lebensmittel.js", "rezepte.js",
+  "lebensmittel.js", "rezepte.js", "bg/winter.webp", "bg/winter-intro.mp4", "bg/schriftzug-gross.webp",
   "fotos/paprikahendl-knoedel.jpg", "fotos/haehnchen-suess-sauer.jpg"];
 
 self.addEventListener("install", e => {
@@ -20,6 +20,11 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   // Sofort aus dem Zwischenspeicher antworten (schnell & offline) und im Hintergrund die neueste
   // Version der App-Dateien holen – so kommen Änderungen an lebensmittel.js / rezepte.js beim nächsten Start an.
+  // Videos (Startanimation): aus dem Zwischenspeicher, sonst direkt aus dem Netz – Teil-Antworten nie speichern
+  if (/\.mp4$/.test(new URL(req.url).pathname)) {
+    e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req))));
+    return;
+  }
   // Manifest und Icons immer zuerst frisch aus dem Netz – sonst sieht Chrome beim Installieren alte Icons.
   const path = new URL(req.url).pathname;
   if (/manifest\.webmanifest$|\/freezit-[^/]*\.png$|\/icons\//.test(path)) {
