@@ -7,8 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'self'">
 <meta name="description" content="Freezit – Prep & Diet. Eat smarter. Prep easier. Live better. Kalorien zählen, Meal Prep planen, Vorrat verwalten – alle Daten bleiben auf deinem Gerät.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="nuvio-192.png">
-<link rel="apple-touch-icon" href="nuvio-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="freezit-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="freezit-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="freezit-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="freezit-180.png">
 <meta name="application-name" content="Freezit">
 <title>Freezit – Prep & Diet</title>
 <style>
@@ -3317,7 +3319,7 @@ async function exportData() {
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(LS)) { try { data[k.slice(LS.length)] = JSON.parse(localStorage.getItem(k)); } catch {} } }
   if (idb) { for (const k of await idb.keys()) data[k] = await idb.get(k); }
   const blob = new Blob([JSON.stringify({ app: "freezit", v: 1, at: new Date().toISOString(), data })], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `nuvio-sicherung-${dayKey()}.json`; document.body.appendChild(a); a.click();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `freezit-sicherung-${dayKey()}.json`; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); lsSet("lastBackup", dayKey()); toast("💾 Sicherung gespeichert (Downloads)");
 }
 async function importData(file) {
@@ -3422,9 +3424,11 @@ const [FOOD_CATS, FOODS_RAW] = parseFoodLib(window.NUVIO_LEBENSMITTEL);
 // ---------- Lebensmittel-Datenbank & Suche ----------
 const ML_RE = /(milch|drink|kefir|smoothie|saft|schorle|glühwein|punsch|bowle|jagertee|heiße schokolade)/i, NOT_ML = /(schnitte|reis|pudding|kaffee|milchschokolade|schokolade(?! mit sahne)|pulver)/i;
 let FOODS = null;
+// Tiefkühlware: „TK“, „Tiefkühl…“ im Namen oder typische TK-Marken – damit „tk“ und „tiefkühl“ alles davon finden
+const FROZEN_RE = /\bTK\b|tiefk[üu]hl|tiefgek[üu]hlt|\b(Frosta|Iglo|Wagner|Ristorante|Tradizionale|Die Ofenfrische|Gustavo Gusto|Casa Tarradellas|Trattoria Alfredo|Alberto|McCain|Bistro Baguette|Piccolinis|La Mia Grande|Suprema Pizza|Proteinpizza|Steinofenpizza|Schlemmerfilet|Filegro)\b/i;
 function foodsBase() {
   if (FOODS) return FOODS;
-  FOODS = FOODS_RAW.map(([n, en, es, k, p, u, c]) => ({ n, i18n: [en, es], k, p, c, emoji: FOOD_CATS[c][3], hay: normTxt([n, en, es, ...FOOD_CATS[c].slice(0, 3)].join(" ")), units: u ? u.split("|").map(x => { const i = x.lastIndexOf("="); return [x.slice(0, i), +x.slice(i + 1)]; }) : [],
+  FOODS = FOODS_RAW.map(([n, en, es, k, p, u, c]) => ({ n, i18n: [en, es], k, p, c, emoji: FOOD_CATS[c][3], hay: normTxt([n, en, es, ...FOOD_CATS[c].slice(0, 3)].join(" ")) + (FROZEN_RE.test(n) ? " tk tiefkuhl tiefgekuhlt" : ""), units: u ? u.split("|").map(x => { const i = x.lastIndexOf("="); return [x.slice(0, i), +x.slice(i + 1)]; }) : [],
     base: FOOD_CATS[c][0] === "Getränke" || (ML_RE.test(n) && !NOT_ML.test(n)) ? "ml" : "g" }));
   Object.entries(INGR).forEach(([n, [k, p, u]]) => { if (!FOODS.some(f => f.n === n)) FOODS.push({ n, i18n: I18N_ING[n], k, p, c: -1, emoji: "🧂", units: [], base: u || "g", ingr: true, hay: normTxt([n, ...(I18N_ING[n] || []), "zutat ingredient ingrediente"].join(" ")) }); });
   return FOODS;
@@ -3532,7 +3536,7 @@ function plateSheet(opts) {
   const hf = it => ["carb", "prot", "veg", "dish"].includes(it.t) ? HEIGHTS[height][1] : 1;
   const nutOf = it => { const g = plateGrams(it.f, PLATE_SIZES[it.t][it.s][1] * it.x * hf(it)); return { k: it.f.k * g / 100, p: it.f.p * g / 100, g }; };
   const total = () => items.reduce((a, it) => { const n = nutOf(it); return { k: a.k + n.k, p: a.p + n.p }; }, { k: 0, p: 0 });
-  const autoName = () => items.length ? "🍽️ " + items.slice(0, 4).map(it => foodName(it.f).replace(/\s*\(.*?\)/g, "")).join(", ") : "";
+  const autoName = () => items.length ? "🍽️ " + items.slice(0, 6).map(it => foodName(it.f).replace(/\s*\(.*?\)/g, "")).join(", ") : "";
   const plateSvg = () => {
     // Teller-Vorschau: Anteile nach Menge (450 g = voller Teller), Soße als Klecks oben drauf
     const solid = items.filter(it => !["sauce", "fat", "drink"].includes(it.t)), sauce = items.filter(it => it.t === "sauce");
@@ -4501,7 +4505,7 @@ addEventListener("popstate", () => { if (navBack()) { try { history.pushState({ 
 function drawHistSettings() { $("#setGoal").value = S.goal; $("#setProt").value = S.prot; $("#setSnack").value = S.snackLimit; $("#setTarget").value = S.target ?? ""; $("#setCycle").value = S.cycleStart || ""; $("#setCycle").max = curDay; $("#setCycLen").value = S.cycleLen; $("#setHeight").value = S.height; $("#setBirth").value = S.birthY; }
 document.addEventListener("click", e => { if (e.target.closest("[data-open-profile]") || e.target.closest("#btnProfile")) openProfile(); });
 wireProfile();
-window.__nuvio = { get foods() { return FOODS_RAW; }, get cats() { return FOOD_CATS; }, get recipes() { return REC_TEMPLATES; }, ingInfo: n => ingInfo(n), compose: (x, r) => composeArt(x, r), parts: (x) => dishParts(x), search: q => foodSearch(q).slice(0, 4).map(f => f.n) }; // für Tests
+window.__nuvio = { get foods() { return FOODS_RAW; }, get cats() { return FOOD_CATS; }, get recipes() { return REC_TEMPLATES; }, ingInfo: n => ingInfo(n), compose: (x, r) => composeArt(x, r), parts: (x) => dishParts(x), search: q => foodSearch(q).slice(0, 6).map(f => f.n) }; // für Tests
 // Profil: Abschnitte zum Aufklappen (Sprache bleibt immer offen)
 (function profileAccordion() {
   const v = $("#v-profile"); if (!v) return;

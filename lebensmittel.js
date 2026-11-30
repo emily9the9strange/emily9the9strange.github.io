@@ -1,7 +1,7 @@
 // Freezit – Lebensmittel-Bibliothek. Diese Datei kannst du direkt bearbeiten (Anleitung steht direkt darunter).
 window.NUVIO_LEBENSMITTEL = String.raw`
 # ============================================================================
-#  Freezit – Lebensmittel-Bibliothek
+#  Nuvio – Lebensmittel-Bibliothek
 # ============================================================================
 #  Eine Zeile = ein Lebensmittel. Die Teile werden mit ";" getrennt:
 #
@@ -910,6 +910,130 @@ Develey Ketchup | Develey ketchup | Ketchup Develey ; 110 ; 1.5 ; EL=15
 Heinz Ketchup 50 % weniger Zucker | Heinz reduced-sugar ketchup | Heinz ketchup 50 % menos azúcar ; 60 ; 1.5 ; EL=15
 Thomy Mayonnaise | Thomy mayonnaise | Mayonesa Thomy ; 720 ; 1 ; EL=15
 Kraft Miracel Whip | Miracel Whip | Miracel Whip ; 390 ; 1 ; EL=15
+Hähnchenschnitzel paniert (TK, Hofer/Aldi) | Breaded chicken schnitzel (frozen, Aldi) | Escalope de pollo empanada (congelada, Aldi) ; 230 ; 14 ; Stück=100 | Packung=500
+Schweineschnitzel paniert (TK, Hofer/Aldi) | Breaded pork schnitzel (frozen, Aldi) | Escalope de cerdo empanada (congelada, Aldi) ; 245 ; 14 ; Stück=125 | Packung=500
+Putenschnitzel paniert (TK, Lidl) | Breaded turkey schnitzel (frozen, Lidl) | Escalope de pavo empanada (congelada, Lidl) ; 220 ; 15 ; Stück=100
+Wiener Schnitzel vom Schwein (TK, fertig gebraten) | Wiener schnitzel pork (frozen, pre-fried) | Escalope vienesa de cerdo (congelada, frita) ; 255 ; 15 ; Stück=110
+Cordon bleu vom Schwein (TK) | Pork cordon bleu (frozen) | Cordon bleu de cerdo (congelado) ; 240 ; 14 ; Stück=125
+Cordon bleu vom Huhn (TK) | Chicken cordon bleu (frozen) | Cordon bleu de pollo (congelado) ; 225 ; 14 ; Stück=125
+Hähnchen-Sticks paniert (TK) | Breaded chicken sticks (frozen) | Palitos de pollo empanados (congelados) ; 240 ; 14 ; Stück=25 | Packung=400
+Chicken Wings (TK, gewürzt) | Chicken wings (frozen, seasoned) | Alitas de pollo (congeladas, sazonadas) ; 230 ; 18 ; Stück=40
+Hähnchen-Crunchies (TK) | Chicken crunchies (frozen) | Crujientes de pollo (congelados) ; 250 ; 13 ; Stück=20
+Backfisch (TK) | Battered fish (frozen) | Pescado rebozado (congelado) ; 210 ; 12 ; Stück=100
+Fischstäbchen (TK, Hofer/Aldi) | Fish fingers (frozen, Aldi) | Palitos de pescado (congelados, Aldi) ; 195 ; 12 ; Stück=30 | Packung=450
+Iglo Fischstäbchen Backofen | Iglo oven fish fingers | Iglo palitos de pescado al horno ; 200 ; 12 ; Stück=30
+Iglo Filegro | Iglo Filegro | Iglo Filegro ; 210 ; 13 ; Stück=100
+Iglo Schlemmerfilet à la Bordelaise | Iglo Schlemmerfilet Bordelaise | Iglo Schlemmerfilet Bordelaise ; 145 ; 12 ; Packung=380
+Iglo Schlemmerfilet Brokkoli-Mandel | Iglo Schlemmerfilet broccoli almond | Iglo Schlemmerfilet brócoli y almendra ; 140 ; 12 ; Packung=380
+Iglo Veggie Love Burger | Iglo Veggie Love burger | Iglo Veggie Love hamburguesa ; 200 ; 9 ; Stück=85
+Iglo Rahm-Spinat | Iglo creamed spinach | Iglo espinacas a la crema ; 60 ; 3 ; Packung=450 | Portion=150
+Iglo Pfannengemüse Italienisch | Iglo pan vegetables Italian | Iglo verduras a la sartén italianas ; 70 ; 2 ; Packung=450 | Portion=225
+Frosta Nasi Goreng | Frosta nasi goreng | Frosta nasi goreng ; 120 ; 5 ; Packung=500 | Portion=250
+Frosta Butter Chicken | Frosta butter chicken | Frosta butter chicken ; 125 ; 6.5 ; Packung=500 | Portion=250
+Frosta Tortellini Ricotta-Spinat | Frosta tortellini ricotta spinach | Frosta tortellini ricotta y espinaca ; 140 ; 5 ; Packung=500 | Portion=250
+Frosta Penne Gorgonzola | Frosta penne gorgonzola | Frosta penne gorgonzola ; 135 ; 5 ; Packung=500 | Portion=250
+Frosta Spaghetti Bolognese | Frosta spaghetti bolognese | Frosta espaguetis boloñesa ; 120 ; 6 ; Packung=500 | Portion=250
+Frosta Hühnerfrikassee mit Reis | Frosta chicken fricassee with rice | Frosta fricasé de pollo con arroz ; 115 ; 6 ; Packung=500 | Portion=250
+Frosta Fischstäbchen | Frosta fish fingers | Frosta palitos de pescado ; 200 ; 12 ; Stück=30
+Frosta Gemüse-Pfanne Toskana | Frosta vegetable pan Tuscany | Frosta verduras Toscana ; 70 ; 2.5 ; Packung=480 | Portion=240
+Frosta Wok-Gemüse | Frosta wok vegetables | Frosta verduras wok ; 60 ; 2 ; Packung=480 | Portion=240
+Frosta Chili sin Carne | Frosta chili sin carne | Frosta chili sin carne ; 105 ; 5 ; Packung=500 | Portion=250
+Frosta Rahm-Geschnetzeltes mit Spätzle | Frosta creamy sliced meat with spätzle | Frosta carne en salsa de nata con spätzle ; 140 ; 7 ; Packung=500 | Portion=250
+Bratkartoffeln (TK, Pfanne) | Fried potatoes (frozen, pan) | Patatas salteadas (congeladas) ; 135 ; 2.5 ; Packung=750 | Portion=250
+Kartoffelpuffer / Reibekuchen (TK) | Potato pancakes (frozen) | Tortitas de patata (congeladas) ; 195 ; 3 ; Stück=50
+Rösti-Ecken (TK) | Rösti wedges (frozen) | Triángulos de rösti (congelados) ; 165 ; 2.5 ; Stück=40
+Kroketten (TK, gebacken) | Croquettes (frozen, baked) | Croquetas de patata (congeladas, horneadas) ; 200 ; 3 ; Stück=20
+Pommes (TK, Backofen, McCain) | Oven fries (frozen, McCain) | Patatas fritas al horno (congeladas, McCain) ; 155 ; 2.5 ; Portion=150 | Packung=750
+Wedges (TK, gewürzt) | Potato wedges (frozen, seasoned) | Gajos de patata (congelados) ; 150 ; 2.5 ; Portion=150
+Süßkartoffel-Pommes (TK) | Sweet potato fries (frozen) | Patatas fritas de boniato (congeladas) ; 165 ; 2 ; Portion=150
+Germknödel (TK, mit Vanillesoße) | Yeast dumpling with vanilla sauce (frozen) | Germknödel con salsa de vainilla (congelado) ; 240 ; 5.5 ; Stück=170
+Marillenknödel (TK) | Apricot dumplings (frozen) | Knödel de albaricoque (congelados) ; 190 ; 4 ; Stück=60
+Topfenknödel (TK) | Quark dumplings (frozen) | Knödel de requesón (congelados) ; 200 ; 7 ; Stück=55
+Kasnocken / Käsespätzle (TK) | Cheese spätzle (frozen) | Spätzle con queso (congelados) ; 190 ; 8 ; Packung=500 | Portion=250
+Spinatknödel (TK) | Spinach dumplings (frozen) | Knödel de espinacas (congelados) ; 170 ; 6 ; Stück=75
+Gnocchi in Tomatensoße (TK) | Gnocchi in tomato sauce (frozen) | Ñoquis en salsa de tomate (congelados) ; 115 ; 3 ; Packung=450
+Lasagne Bolognese (TK, Hofer/Aldi) | Lasagne bolognese (frozen, Aldi) | Lasaña boloñesa (congelada, Aldi) ; 140 ; 7 ; Packung=400
+Gemüselasagne (TK) | Vegetable lasagne (frozen) | Lasaña de verduras (congelada) ; 115 ; 4.5 ; Packung=400
+Moussaka (TK) | Moussaka (frozen) | Musaka (congelada) ; 125 ; 6 ; Packung=400
+Canneloni Ricotta-Spinat (TK) | Cannelloni ricotta spinach (frozen) | Canelones ricotta y espinaca (congelados) ; 135 ; 5.5 ; Packung=400
+Spaghetti Carbonara (TK, Fertiggericht) | Spaghetti carbonara (frozen ready meal) | Espaguetis carbonara (congelados) ; 155 ; 6 ; Packung=400
+Rindsgulasch mit Nudeln (TK, Fertiggericht) | Beef goulash with noodles (frozen ready meal) | Gulasch de ternera con pasta (congelado) ; 120 ; 7 ; Packung=400
+Schweinsbraten mit Knödel (TK, Fertiggericht) | Roast pork with dumplings (frozen ready meal) | Asado de cerdo con knödel (congelado) ; 140 ; 7 ; Packung=450
+Hühnercurry mit Reis (TK, Fertiggericht) | Chicken curry with rice (frozen ready meal) | Curry de pollo con arroz (congelado) ; 115 ; 6 ; Packung=400
+Chili con Carne mit Reis (TK, Fertiggericht) | Chili con carne with rice (frozen ready meal) | Chili con carne con arroz (congelado) ; 120 ; 6 ; Packung=400
+Mikrowellen-Menü (Fertiggericht, Schale) | Microwave meal tray | Plato preparado microondas ; 115 ; 6 ; Schale=400
+Frühlingsrollen (TK, Mini) | Mini spring rolls (frozen) | Mini rollitos de primavera (congelados) ; 215 ; 5 ; Stück=15 | Packung=300
+Frühlingsrollen (TK, groß) | Spring rolls large (frozen) | Rollitos de primavera grandes (congelados) ; 210 ; 5 ; Stück=60
+Gyoza (TK) | Gyoza (frozen) | Gyoza (congeladas) ; 200 ; 7.5 ; Stück=20 | Packung=600
+Dim Sum (TK) | Dim sum (frozen) | Dim sum (congelado) ; 190 ; 7 ; Stück=20
+Tiefkühl-Burritos | Frozen burritos | Burritos congelados ; 220 ; 8 ; Stück=180
+Mini-Pizzen (TK) | Mini pizzas (frozen) | Mini pizzas (congeladas) ; 250 ; 9 ; Stück=30
+Flammkuchen Elsässer Art (TK) | Tarte flambée Alsatian (frozen) | Tarta flambeada alsaciana (congelada) ; 245 ; 8 ; Stück=320 | Viertel=80
+Wagner Flammkuchen Elsässer Art | Wagner tarte flambée | Wagner tarta flambeada ; 250 ; 8 ; Stück=320 | Viertel=80
+Dr. Oetker Bistro Baguette Salami | Dr. Oetker Bistro baguette salami | Dr. Oetker Bistro baguette salami ; 255 ; 9.5 ; Stück=125
+Dr. Oetker Bistro Baguette Champignon | Dr. Oetker Bistro baguette mushroom | Dr. Oetker Bistro baguette champiñón ; 230 ; 8 ; Stück=125
+Wagner Piccolinis Salami | Wagner Piccolinis salami | Wagner Piccolinis salami ; 250 ; 10 ; Stück=30 | Packung=270
+Wagner Piccolinis Drei Käse | Wagner Piccolinis three cheese | Wagner Piccolinis tres quesos ; 250 ; 10 ; Stück=30 | Packung=270
+Pizza Margherita (TK) | Frozen pizza Margherita | Pizza margarita (congelada) ; 235 ; 10 ; Pizza=340 | Viertel=85
+Pizza Salami (TK) | Frozen pizza salami | Pizza salami (congelada) ; 255 ; 10.5 ; Pizza=340 | Viertel=85
+Pizza Thunfisch (TK) | Frozen pizza tuna | Pizza de atún (congelada) ; 225 ; 11 ; Pizza=355 | Viertel=89
+Pizza Speciale (TK) | Frozen pizza speciale | Pizza especial (congelada) ; 240 ; 10 ; Pizza=350 | Viertel=88
+Pizza Hawaii (TK) | Frozen pizza Hawaii | Pizza hawaiana (congelada) ; 220 ; 9.5 ; Pizza=355 | Viertel=89
+Pizza Spinat (TK) | Frozen pizza spinach | Pizza de espinacas (congelada) ; 215 ; 9 ; Pizza=390 | Viertel=98
+Pizza Vier Käse (TK) | Frozen pizza four cheese | Pizza cuatro quesos (congelada) ; 260 ; 11 ; Pizza=340 | Viertel=85
+Pizza Prosciutto (TK) | Frozen pizza prosciutto | Pizza prosciutto (congelada) ; 230 ; 10.5 ; Pizza=340 | Viertel=85
+Pizza Diavolo (TK) | Frozen pizza diavolo | Pizza diavolo (congelada) ; 255 ; 10 ; Pizza=350 | Viertel=88
+Pizza Vegetaria / Gemüse (TK) | Frozen vegetable pizza | Pizza vegetal (congelada) ; 200 ; 8 ; Pizza=385 | Viertel=96
+Pizza Kebab (TK) | Frozen kebab pizza | Pizza kebab (congelada) ; 235 ; 11 ; Pizza=370 | Viertel=93
+Steinofenpizza Salami (TK, Hofer/Aldi) | Stone-baked pizza salami (frozen, Aldi) | Pizza al horno de piedra salami (congelada, Aldi) ; 250 ; 10 ; Pizza=350 | Viertel=88
+Steinofenpizza Margherita (TK, Hofer/Aldi) | Stone-baked pizza Margherita (frozen, Aldi) | Pizza al horno de piedra margarita (congelada, Aldi) ; 230 ; 10 ; Pizza=340 | Viertel=85
+Trattoria Alfredo Pizza Salami (Lidl) | Trattoria Alfredo pizza salami (Lidl) | Trattoria Alfredo pizza salami (Lidl) ; 250 ; 10 ; Pizza=350 | Viertel=88
+Trattoria Alfredo Pizza Margherita (Lidl) | Trattoria Alfredo pizza Margherita (Lidl) | Trattoria Alfredo pizza margarita (Lidl) ; 235 ; 10 ; Pizza=340 | Viertel=85
+Trattoria Alfredo Pizza Tonno (Lidl) | Trattoria Alfredo pizza tonno (Lidl) | Trattoria Alfredo pizza atún (Lidl) ; 225 ; 11 ; Pizza=355 | Viertel=89
+REWE Beste Wahl Steinofenpizza Salami | REWE Beste Wahl stone-baked pizza salami | REWE Beste Wahl pizza salami ; 250 ; 10 ; Pizza=350 | Viertel=88
+Gut & Günstig Pizza Salami (Edeka) | Gut & Günstig pizza salami (Edeka) | Gut & Günstig pizza salami (Edeka) ; 245 ; 10 ; Pizza=320 | Viertel=80
+Ja! Pizza Salami (Rewe) | Ja! pizza salami (Rewe) | Ja! pizza salami (Rewe) ; 245 ; 10 ; Pizza=320 | Viertel=80
+Wagner Steinofen Pizza Margherita | Wagner stone oven pizza Margherita | Wagner horno de piedra margarita ; 225 ; 10 ; Pizza=350 | Viertel=88
+Wagner Steinofen Pizza Speciale | Wagner stone oven pizza speciale | Wagner horno de piedra especial ; 235 ; 10 ; Pizza=360 | Viertel=90
+Wagner Steinofen Pizza Thunfisch | Wagner stone oven pizza tuna | Wagner horno de piedra atún ; 220 ; 11 ; Pizza=360 | Viertel=90
+Wagner Steinofen Pizza Spinat | Wagner stone oven pizza spinach | Wagner horno de piedra espinacas ; 205 ; 9 ; Pizza=390 | Viertel=98
+Wagner Big Pizza Supreme | Wagner Big Pizza Supreme | Wagner Big Pizza Supreme ; 250 ; 10 ; Pizza=420 | Viertel=105
+Wagner Big Pizza BBQ Chicken | Wagner Big Pizza BBQ chicken | Wagner Big Pizza BBQ pollo ; 235 ; 10.5 ; Pizza=430 | Viertel=108
+Wagner Die Backfrische Mozzarella | Wagner Die Backfrische mozzarella | Wagner Die Backfrische mozzarella ; 235 ; 10 ; Pizza=350 | Viertel=88
+Gustavo Gusto Pizza Salame | Gustavo Gusto pizza salame | Gustavo Gusto pizza salame ; 245 ; 10.5 ; Pizza=440 | Viertel=110
+Gustavo Gusto Pizza Spinaci | Gustavo Gusto pizza spinaci | Gustavo Gusto pizza espinacas ; 215 ; 9.5 ; Pizza=430 | Viertel=108
+Gustavo Gusto Pizza Prosciutto e Funghi | Gustavo Gusto pizza prosciutto e funghi | Gustavo Gusto pizza jamón y champiñones ; 220 ; 10 ; Pizza=430 | Viertel=108
+Gustavo Gusto Pizza Diavola | Gustavo Gusto pizza diavola | Gustavo Gusto pizza diavola ; 245 ; 10 ; Pizza=440 | Viertel=110
+Dr. Oetker Ristorante Pizza Speciale | Dr. Oetker Ristorante pizza speciale | Dr. Oetker Ristorante pizza especial ; 245 ; 10 ; Pizza=330 | Viertel=83
+Dr. Oetker Ristorante Pizza Quattro Formaggi | Dr. Oetker Ristorante pizza quattro formaggi | Dr. Oetker Ristorante pizza cuatro quesos ; 265 ; 11 ; Pizza=340 | Viertel=85
+Dr. Oetker Ristorante Pizza Hawaii | Dr. Oetker Ristorante pizza Hawaii | Dr. Oetker Ristorante pizza hawaiana ; 220 ; 9.5 ; Pizza=355 | Viertel=89
+Dr. Oetker Ristorante Pizza Prosciutto | Dr. Oetker Ristorante pizza prosciutto | Dr. Oetker Ristorante pizza prosciutto ; 235 ; 10.5 ; Pizza=330 | Viertel=83
+Dr. Oetker Ristorante Pizza Vegetale | Dr. Oetker Ristorante pizza vegetale | Dr. Oetker Ristorante pizza vegetal ; 200 ; 7.5 ; Pizza=385 | Viertel=96
+Dr. Oetker Ristorante Pizza Diavola | Dr. Oetker Ristorante pizza diavola | Dr. Oetker Ristorante pizza diavola ; 255 ; 10 ; Pizza=350 | Viertel=88
+Dr. Oetker Tradizionale Pizza Margherita | Dr. Oetker Tradizionale pizza Margherita | Dr. Oetker Tradizionale pizza margarita ; 225 ; 10 ; Pizza=385 | Viertel=96
+Dr. Oetker Tradizionale Pizza Salame | Dr. Oetker Tradizionale pizza salame | Dr. Oetker Tradizionale pizza salame ; 245 ; 10.5 ; Pizza=380 | Viertel=95
+Dr. Oetker La Mia Grande Pizza | Dr. Oetker La Mia Grande pizza | Dr. Oetker La Mia Grande pizza ; 235 ; 10 ; Pizza=420 | Viertel=105
+Dr. Oetker Suprema Pizza Calabrese | Dr. Oetker Suprema pizza calabrese | Dr. Oetker Suprema pizza calabresa ; 250 ; 10.5 ; Pizza=380 | Viertel=95
+Dr. Oetker Die Ofenfrische Margherita | Dr. Oetker Die Ofenfrische Margherita | Dr. Oetker Die Ofenfrische margarita ; 235 ; 10 ; Pizza=410 | Viertel=103
+Dr. Oetker Proteinpizza | Dr. Oetker protein pizza | Dr. Oetker pizza proteica ; 200 ; 14 ; Pizza=380 | Viertel=95
+Casa Tarradellas Pizza Prosciutto | Casa Tarradellas pizza prosciutto | Casa Tarradellas pizza jamón ; 235 ; 10 ; Pizza=410 | Viertel=103
+Alberto Pizza Salami | Alberto pizza salami | Alberto pizza salami ; 250 ; 10 ; Pizza=320 | Viertel=80
+Pizza Proteinboden (TK) | Frozen protein-crust pizza | Pizza con base proteica (congelada) ; 190 ; 15 ; Pizza=360 | Viertel=90
+Pizza Blumenkohlboden (TK) | Frozen cauliflower-crust pizza | Pizza con base de coliflor (congelada) ; 165 ; 8 ; Pizza=360 | Viertel=90
+Pizza vegan (TK) | Frozen vegan pizza | Pizza vegana (congelada) ; 220 ; 7 ; Pizza=380 | Viertel=95
+Knorr Spaghetteria Spinaci (zubereitet) | Knorr Spaghetteria spinach (prepared) | Knorr Spaghetteria espinacas (preparado) ; 130 ; 4 ; Portion=250
+Knorr Snack Bar Nudeln in Käsesoße | Knorr snack noodles cheese sauce | Knorr fideos snack queso ; 400 ; 12 ; Becher=60
+Maggi 5 Minuten Terrine Hühner-Nudeltopf | Maggi 5-minute cup chicken noodle | Maggi 5 minutos fideos con pollo ; 380 ; 12 ; Becher=57
+Maggi 5 Minuten Terrine Nudeln in Rahmsoße | Maggi 5-minute cup noodles cream sauce | Maggi 5 minutos fideos en salsa de nata ; 410 ; 10 ; Becher=60
+Maggi 5 Minuten Terrine Spaghetti Bolognese | Maggi 5-minute cup spaghetti bolognese | Maggi 5 minutos espaguetis boloñesa ; 360 ; 11 ; Becher=60
+Maggi 5 Minuten Terrine Käse-Spätzle | Maggi 5-minute cup cheese spätzle | Maggi 5 minutos spätzle con queso ; 410 ; 12 ; Becher=56
+Maggi Fix & Frisch Nudeln (zubereitet) | Maggi ready noodles (prepared) | Maggi fideos preparados ; 130 ; 4 ; Portion=250
+Erasco Linseneintopf (Dose) | Erasco lentil stew (can) | Erasco potaje de lentejas (lata) ; 95 ; 5 ; Dose=400 | Portion=400
+Erasco Gulaschsuppe (Dose) | Erasco goulash soup (can) | Erasco sopa de gulasch (lata) ; 70 ; 4 ; Dose=390
+Erasco Kartoffelsuppe (Dose) | Erasco potato soup (can) | Erasco sopa de patata (lata) ; 65 ; 2 ; Dose=390
+Sonnen Bassermann Chili con Carne (Dose) | Sonnen Bassermann chili con carne (can) | Sonnen Bassermann chili con carne (lata) ; 110 ; 7 ; Dose=400
+Maggi Ravioli in Tomatensoße (Dose) | Maggi ravioli in tomato sauce (can) | Maggi raviolis en salsa de tomate (lata) ; 85 ; 3 ; Dose=800 | Portion=400
+Mikrowellen-Reis Basmati (Beutel) | Microwave rice basmati (pouch) | Arroz basmati microondas (bolsa) ; 150 ; 3 ; Beutel=250
 
 @Beilagen | Sides | Guarniciones ; 🍚
 Reis (gekocht) | Rice (cooked) | Arroz cocido ; 130 ; 2.7 ; Portion=200 | EL=20
@@ -3127,6 +3251,50 @@ Aloe-Drink (OKF) | OKF aloe drink | Bebida de aloe OKF ; 40 ; 0 ; Flasche=500
 Kokosnusswasser (Dose) | Canned coconut water | Agua de coco en lata ; 20 ; 0.2 ; Dose=320
 Sojamilch (gesüßt, asiatisch) | Sweetened soy milk (Asian) | Leche de soja dulce ; 50 ; 3 ; Packung=250
 Grasgelee-Drink | Grass jelly drink | Bebida de gelatina de hierba ; 40 ; 0 ; Dose=300
+Yum Yum Instantnudeln Ente | Yum Yum instant noodles duck | Yum Yum fideos instantáneos pato ; 460 ; 9 ; Packung=60
+Yum Yum Instantnudeln Rind | Yum Yum instant noodles beef | Yum Yum fideos instantáneos ternera ; 460 ; 9 ; Packung=60
+Yum Yum Instantnudeln Garnele | Yum Yum instant noodles shrimp | Yum Yum fideos instantáneos gamba ; 455 ; 9 ; Packung=60
+Yum Yum Instantnudeln Gemüse | Yum Yum instant noodles vegetable | Yum Yum fideos instantáneos verduras ; 455 ; 8.5 ; Packung=60
+Yum Yum Instantnudeln Curry | Yum Yum instant noodles curry | Yum Yum fideos instantáneos curry ; 460 ; 9 ; Packung=60
+Yum Yum Instantnudeln Tom Yum | Yum Yum instant noodles tom yum | Yum Yum fideos instantáneos tom yum ; 455 ; 9 ; Packung=60
+Yum Yum Cup Huhn | Yum Yum cup chicken | Yum Yum vaso pollo ; 450 ; 9 ; Becher=70
+Nissin Cup Noodles Huhn | Nissin Cup Noodles chicken | Nissin Cup Noodles pollo ; 445 ; 9 ; Becher=63
+Nissin Cup Noodles Shrimp | Nissin Cup Noodles shrimp | Nissin Cup Noodles gamba ; 440 ; 9 ; Becher=63
+Nissin Cup Noodles Spicy Chili | Nissin Cup Noodles spicy chili | Nissin Cup Noodles chile picante ; 445 ; 9 ; Becher=63
+Nissin Soba Classic | Nissin Soba classic | Nissin Soba clásico ; 450 ; 9 ; Packung=109
+Nissin Soba Cup Classic | Nissin Soba cup classic | Nissin Soba vaso clásico ; 440 ; 8.5 ; Becher=90
+Nissin Soba Cup Teriyaki | Nissin Soba cup teriyaki | Nissin Soba vaso teriyaki ; 440 ; 8.5 ; Becher=90
+Nissin Soba Cup Chili | Nissin Soba cup chili | Nissin Soba vaso chile ; 440 ; 8.5 ; Becher=92
+Nissin Demae Ramen Sesam | Nissin Demae Ramen sesame | Nissin Demae Ramen sésamo ; 460 ; 9.5 ; Packung=100
+Nissin Demae Ramen Tonkotsu | Nissin Demae Ramen tonkotsu | Nissin Demae Ramen tonkotsu ; 460 ; 9.5 ; Packung=100
+Nissin Raoh Tonkotsu | Nissin Raoh tonkotsu | Nissin Raoh tonkotsu ; 420 ; 10 ; Packung=97
+Indomie Mi Goreng scharf | Indomie Mi Goreng hot | Indomie Mi Goreng picante ; 470 ; 9 ; Packung=80
+Indomie Soto Ayam | Indomie Soto Ayam | Indomie Soto Ayam ; 450 ; 9 ; Packung=70
+Nongshim Shin Ramyun | Nongshim Shin Ramyun | Nongshim Shin Ramyun ; 420 ; 8.5 ; Packung=120
+Nongshim Shin Ramyun Cup | Nongshim Shin Ramyun cup | Nongshim Shin Ramyun vaso ; 420 ; 8.5 ; Becher=68
+Nongshim Neoguri | Nongshim Neoguri | Nongshim Neoguri ; 410 ; 8 ; Packung=120
+Nongshim Chapaghetti | Nongshim Chapaghetti | Nongshim Chapaghetti ; 430 ; 8.5 ; Packung=140
+Nongshim Kimchi Ramyun | Nongshim Kimchi ramyun | Nongshim ramyun de kimchi ; 410 ; 8 ; Packung=120
+Samyang Buldak Hot Chicken | Samyang Buldak hot chicken | Samyang Buldak pollo picante ; 380 ; 8.5 ; Packung=140
+Samyang Buldak Carbonara | Samyang Buldak carbonara | Samyang Buldak carbonara ; 395 ; 8.5 ; Packung=130
+Samyang Buldak 2x Spicy | Samyang Buldak 2x spicy | Samyang Buldak 2x picante ; 380 ; 8.5 ; Packung=140
+Samyang Buldak Käse | Samyang Buldak cheese | Samyang Buldak queso ; 390 ; 8.5 ; Packung=140
+Ottogi Jin Ramen mild | Ottogi Jin Ramen mild | Ottogi Jin Ramen suave ; 420 ; 8.5 ; Packung=120
+Ottogi Jin Ramen scharf | Ottogi Jin Ramen spicy | Ottogi Jin Ramen picante ; 420 ; 8.5 ; Packung=120
+Mama Instantnudeln Tom Yum Shrimp | Mama instant noodles tom yum shrimp | Mama fideos instantáneos tom yum gamba ; 460 ; 9 ; Packung=60
+Mama Instantnudeln Ente | Mama instant noodles duck | Mama fideos instantáneos pato ; 460 ; 9 ; Packung=60
+Mama Instantnudeln Schwein | Mama instant noodles pork | Mama fideos instantáneos cerdo ; 460 ; 9 ; Packung=60
+Koka Instantnudeln Curry | Koka instant noodles curry | Koka fideos instantáneos curry ; 450 ; 9 ; Packung=85
+Koka Instantnudeln Tom Yum | Koka instant noodles tom yum | Koka fideos instantáneos tom yum ; 450 ; 9 ; Packung=85
+Maggi Magic Asia Nudel Snack Huhn | Maggi Magic Asia noodle snack chicken | Maggi Magic Asia fideos pollo ; 440 ; 9 ; Packung=62
+Maggi Magic Asia Nudel Snack Ente | Maggi Magic Asia noodle snack duck | Maggi Magic Asia fideos pato ; 440 ; 9 ; Packung=62
+Maggi Magic Asia Nudel Snack Curry | Maggi Magic Asia noodle snack curry | Maggi Magic Asia fideos curry ; 440 ; 9 ; Packung=62
+Maggi Magic Asia Gebratene Nudeln Teriyaki | Maggi Magic Asia fried noodles teriyaki | Maggi Magic Asia fideos fritos teriyaki ; 430 ; 10 ; Packung=130
+Knorr Asia Snack Nudeln Huhn | Knorr Asia snack noodles chicken | Knorr Asia fideos pollo ; 430 ; 10 ; Packung=70
+Bamboo Garden Mie Nudeln Snack | Bamboo Garden mie noodle snack | Bamboo Garden fideos mie ; 440 ; 10 ; Packung=65
+Instant-Udon (Becher) | Instant udon cup | Udon instantáneo (vaso) ; 380 ; 8 ; Becher=100
+Instant-Pho (Becher) | Instant pho cup | Pho instantáneo (vaso) ; 380 ; 7 ; Becher=70
+Instantnudeln (Eigenmarke, Hofer/Aldi/Lidl) | Instant noodles (store brand) | Fideos instantáneos (marca blanca) ; 455 ; 9 ; Packung=60
 
 @Japanisch | Japanese | Japonés ; 🍣
 Sushi Maki Lachs (Stück) | Salmon maki (piece) | Maki de salmón (pieza) ; 150 ; 5 ; Stück=25
