@@ -1,0 +1,21 @@
+{
+  "name": "Freezit – Prep & Diet",
+  "short_name": "Freezit",
+  "description": "Eat smarter. Prep easier. Live better. Meal prep, pantry and calorie tracking in one – all data stays on your device.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1ea",
+  "theme_color": "#1f2a44",
+  "categories": ["health", "fitness", "food", "lifestyle"],
+  "icons": [
+    { "src": "freezit-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "freezit-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "freezit-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "freezit-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "freezit-mono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+  ]
+}
