@@ -1,8 +1,8 @@
-// Nuvio – Service Worker
+// Freezit – Service Worker
 // Speichert nur die App-Dateien zwischen, damit die App offline läuft.
 // Es werden KEINE Nutzerdaten gesendet: alle Eingaben bleiben im Speicher des Geräts.
 // Bei jedem Update der App: VERSION erhöhen, dann holen sich die Geräte die neue Version.
-const VERSION = "nuvio-v51";
+const VERSION = "nuvio-v52";
 const FILES = ["./", "index.html", "manifest.webmanifest", "datenschutz.html",
   "freezit-192.png", "freezit-512.png", "freezit-maskable-192.png", "freezit-maskable-512.png", "freezit-180.png", "freezit-32.png",
   "lebensmittel.js", "rezepte.js",
@@ -20,6 +20,12 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   // Sofort aus dem Zwischenspeicher antworten (schnell & offline) und im Hintergrund die neueste
   // Version der App-Dateien holen – so kommen Änderungen an lebensmittel.js / rezepte.js beim nächsten Start an.
+  // Manifest und Icons immer zuerst frisch aus dem Netz – sonst sieht Chrome beim Installieren alte Icons.
+  const path = new URL(req.url).pathname;
+  if (/manifest\.webmanifest$|\/freezit-[^/]*\.png$|\/icons\//.test(path)) {
+    e.respondWith(caches.open(VERSION).then(c => fetch(req, { cache: "no-cache" }).then(res => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => c.match(req, { ignoreSearch: true }))));
+    return;
+  }
   e.respondWith(caches.open(VERSION).then(c => c.match(req, { ignoreSearch: true }).then(hit => {
     const net = fetch(req, { cache: "no-cache" }).then(res => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit || c.match("index.html"));
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
