@@ -1,7 +1,7 @@
-// Nuvio – Lebensmittel-Bibliothek. Diese Datei kannst du direkt bearbeiten (Anleitung steht direkt darunter).
+// Freezit – Lebensmittel-Bibliothek. Diese Datei kannst du direkt bearbeiten (Anleitung steht direkt darunter).
 window.NUVIO_LEBENSMITTEL = String.raw`
 # ============================================================================
-#  Nuvio – Lebensmittel-Bibliothek
+#  Freezit – Lebensmittel-Bibliothek
 # ============================================================================
 #  Eine Zeile = ein Lebensmittel. Die Teile werden mit ";" getrennt:
 #
@@ -3391,6 +3391,80 @@ Grießbrei (selbst gemacht, Milch 1,5 %) | Semolina porridge (homemade) | Gachas
 Riebel (Vorarlberger Maisgrieß-Riebel) | Riebel (Vorarlberg cornmeal dish) | Riebel (sémola de maíz de Vorarlberg) ; 170 ; 3.5 ; Portion=250
 Riebel mit Apfelmus | Riebel with apple sauce | Riebel con compota de manzana ; 150 ; 3 ; Portion=350
 Riebel mit Zwetschgenröster | Riebel with plum compote | Riebel con compota de ciruela ; 160 ; 3 ; Portion=350
+Ehrmann Grand Dessert Vanille | Ehrmann Grand Dessert vanilla | Ehrmann Grand Dessert vainilla ; 140 ; 3 ; Becher=200
+Ehrmann Grand Dessert Schoko | Ehrmann Grand Dessert chocolate | Ehrmann Grand Dessert chocolate ; 150 ; 3.4 ; Becher=200
+Ehrmann Grand Dessert Double Choc | Ehrmann Grand Dessert double choc | Ehrmann Grand Dessert doble chocolate ; 160 ; 3.5 ; Becher=200
+Ehrmann Grand Dessert Nuss | Ehrmann Grand Dessert hazelnut | Ehrmann Grand Dessert avellana ; 155 ; 3.3 ; Becher=200
+Ehrmann Grand Dessert Karamell | Ehrmann Grand Dessert caramel | Ehrmann Grand Dessert caramelo ; 145 ; 3 ; Becher=200
+Ehrmann Grand Dessert Stracciatella | Ehrmann Grand Dessert stracciatella | Ehrmann Grand Dessert stracciatella ; 150 ; 3.2 ; Becher=200
+Ehrmann Grand Dessert Cookies & Cream | Ehrmann Grand Dessert cookies & cream | Ehrmann Grand Dessert cookies & cream ; 150 ; 3.2 ; Becher=200
+Ehrmann Grand Dessert Zero | Ehrmann Grand Dessert zero | Ehrmann Grand Dessert zero ; 80 ; 3.5 ; Becher=200
+Ehrmann Grießpudding | Ehrmann semolina pudding | Ehrmann pudín de sémola ; 115 ; 3.4 ; Becher=200
+Ehrmann High Protein Pudding Vanille | Ehrmann high protein pudding vanilla | Ehrmann pudín proteico vainilla ; 75 ; 10 ; Becher=200
+Ehrmann High Protein Pudding Karamell | Ehrmann high protein pudding caramel | Ehrmann pudín proteico caramelo ; 75 ; 10 ; Becher=200
+Ehrmann High Protein Grießpudding | Ehrmann high protein semolina | Ehrmann sémola proteica ; 80 ; 10 ; Becher=200
+Dr. Oetker Paula Vanille-Schoko-Flecken | Dr. Oetker Paula vanilla with choc spots | Dr. Oetker Paula vainilla con manchas ; 125 ; 3 ; Becher=125 | 4er=500
+Dr. Oetker Paula Schoko-Vanille-Flecken | Dr. Oetker Paula choc with vanilla spots | Dr. Oetker Paula chocolate con manchas ; 130 ; 3.2 ; Becher=125
+Dr. Oetker Paula Erdbeer | Dr. Oetker Paula strawberry | Dr. Oetker Paula fresa ; 120 ; 2.9 ; Becher=125
+Dr. Oetker Paula Cookies | Dr. Oetker Paula cookies | Dr. Oetker Paula cookies ; 130 ; 3 ; Becher=125
+Dr. Oetker Wölkchen Schoko | Dr. Oetker Wölkchen chocolate mousse | Dr. Oetker Wölkchen chocolate ; 190 ; 4 ; Becher=115
+Dr. Oetker Wölkchen Vanille | Dr. Oetker Wölkchen vanilla mousse | Dr. Oetker Wölkchen vainilla ; 180 ; 3.5 ; Becher=115
+Dr. Oetker Crème Brûlée (zubereitet) | Dr. Oetker crème brûlée | Dr. Oetker crème brûlée ; 250 ; 4 ; Portion=100
+Dr. Oetker Panna Cotta (zubereitet) | Dr. Oetker panna cotta | Dr. Oetker panna cotta ; 190 ; 3 ; Portion=100
+Dr. Oetker Pudding Schoko (Becher) | Dr. Oetker chocolate pudding cup | Dr. Oetker pudín chocolate (vasito) ; 115 ; 3 ; Becher=125
+Dr. Oetker Grießpudding Klassik (Becher) | Dr. Oetker semolina pudding cup | Dr. Oetker sémola (vasito) ; 110 ; 3.2 ; Becher=125
+Dr. Oetker High Protein Pudding Schoko | Dr. Oetker high protein pudding chocolate | Dr. Oetker pudín proteico chocolate ; 75 ; 10 ; Becher=200
+Zott Monte Original | Zott Monte original | Zott Monte original ; 175 ; 3 ; Becher=55 | 4er=220
+Zott Monte Maxi | Zott Monte Maxi | Zott Monte Maxi ; 175 ; 3 ; Becher=100
+Zott Monte Snack | Zott Monte snack | Zott Monte snack ; 440 ; 8 ; Stück=29
+Zott Monte Protein | Zott Monte protein | Zott Monte proteína ; 90 ; 10 ; Becher=200
+Zott Sahnepudding Vanille | Zott cream pudding vanilla | Zott pudín de nata vainilla ; 125 ; 3 ; Becher=150
+Zott Sahnepudding Karamell | Zott cream pudding caramel | Zott pudín de nata caramelo ; 130 ; 3 ; Becher=150
+Zott Sahne-Grießpudding | Zott cream semolina pudding | Zott sémola con nata ; 125 ; 3.4 ; Becher=150
+Danette Schoko | Danette chocolate | Danette chocolate ; 125 ; 3 ; Becher=125 | 4er=500
+Danette Vanille | Danette vanilla | Danette vainilla ; 115 ; 3 ; Becher=125
+Danette Karamell | Danette caramel | Danette caramelo ; 120 ; 3 ; Becher=125
+Danette Pistazie | Danette pistachio | Danette pistacho ; 125 ; 3 ; Becher=125
+Danette Mousse Schoko | Danette chocolate mousse | Danette mousse de chocolate ; 180 ; 4.5 ; Becher=60
+Landliebe Sahnepudding Schoko | Landliebe cream pudding chocolate | Landliebe pudín de nata chocolate ; 130 ; 3.3 ; Becher=150
+Landliebe Milchreis | Landliebe rice pudding | Landliebe arroz con leche ; 115 ; 3.3 ; Becher=150
+Landliebe Grießbrei Zimt | Landliebe semolina cinnamon | Landliebe sémola con canela ; 120 ; 3.5 ; Becher=150
+Müller Milchreis Original | Müller rice pudding original | Müller arroz con leche original ; 110 ; 3.3 ; Becher=200
+Müller Milchreis Apfel | Müller rice pudding apple | Müller arroz con leche manzana ; 110 ; 3 ; Becher=200
+Müller Milchreis Erdbeer | Müller rice pudding strawberry | Müller arroz con leche fresa ; 110 ; 3 ; Becher=200
+Müller Grießpudding Original | Müller semolina pudding | Müller sémola original ; 105 ; 3.3 ; Becher=200
+Müller Grießpudding Himbeere | Müller semolina raspberry | Müller sémola frambuesa ; 110 ; 3 ; Becher=200
+Müller Pro Pudding Schoko | Müller PRO pudding chocolate | Müller PRO pudín chocolate ; 75 ; 10 ; Becher=200
+Oh! Protein Pudding Schoko | Oh! protein pudding chocolate | Oh! pudín proteico chocolate ; 80 ; 10 ; Becher=180
+Oh! Protein Pudding Vanille | Oh! protein pudding vanilla | Oh! pudín proteico vainilla ; 78 ; 10 ; Becher=180
+Alpro Dessert Schoko | Alpro dessert chocolate | Alpro postre chocolate ; 85 ; 3 ; Becher=125
+Alpro Dessert Karamell | Alpro dessert caramel | Alpro postre caramelo ; 85 ; 3 ; Becher=125
+Alpro Dessert Dunkle Schokolade | Alpro dessert dark chocolate | Alpro postre chocolate negro ; 95 ; 3.3 ; Becher=125
+Provamel Dessert Schoko | Provamel dessert chocolate | Provamel postre chocolate ; 90 ; 3 ; Becher=125
+Andros Gourmand & Végétal Dessert | Andros plant-based dessert | Andros postre vegetal ; 120 ; 1.5 ; Becher=100
+Mövenpick Feinjoghurt | Mövenpick fine yoghurt | Mövenpick yogur fino ; 135 ; 3 ; Becher=150
+Mövenpick Mousse au Chocolat | Mövenpick chocolate mousse | Mövenpick mousse de chocolate ; 230 ; 4.5 ; Becher=90
+Tiramisu (Becher, Kühlregal) | Tiramisu cup (chilled) | Tiramisú en vasito ; 270 ; 4.5 ; Becher=100
+Panna Cotta mit Erdbeersoße (Becher) | Panna cotta with strawberry sauce | Panna cotta con salsa de fresa ; 200 ; 2.5 ; Becher=100
+Crème Caramel (Becher) | Crème caramel cup | Flan en vasito ; 130 ; 3 ; Becher=100
+Schokopudding mit Sahnehaube (Eigenmarke) | Chocolate pudding with cream (store brand) | Pudín de chocolate con nata (marca blanca) ; 150 ; 3 ; Becher=200
+Vanillepudding mit Sahnehaube (Eigenmarke) | Vanilla pudding with cream (store brand) | Pudín de vainilla con nata (marca blanca) ; 140 ; 3 ; Becher=200
+Milchreis (Eigenmarke, Becher) | Rice pudding cup (store brand) | Arroz con leche (marca blanca) ; 115 ; 3.2 ; Becher=200
+Grießpudding (Eigenmarke, Becher) | Semolina pudding cup (store brand) | Sémola (marca blanca) ; 110 ; 3.3 ; Becher=200
+Protein-Pudding (Eigenmarke) | Protein pudding (store brand) | Pudín proteico (marca blanca) ; 75 ; 10 ; Becher=200
+Milbona Pudding mit Sahne (Lidl) | Milbona pudding with cream (Lidl) | Milbona pudín con nata (Lidl) ; 145 ; 3 ; Becher=200
+Desira Dessert mit Sahne (Aldi) | Desira dessert with cream (Aldi) | Desira postre con nata (Aldi) ; 145 ; 3 ; Becher=200
+Ja! Schokoladenpudding (Rewe) | Ja! chocolate pudding (Rewe) | Ja! pudín de chocolate (Rewe) ; 110 ; 3 ; Becher=125
+Gut & Günstig Grießpudding (Edeka) | Gut & Günstig semolina pudding (Edeka) | Gut & Günstig sémola (Edeka) ; 110 ; 3.3 ; Becher=125
+Leckerpudding Schoko | Chocolate pudding (classic cup) | Pudín de chocolate clásico ; 115 ; 3 ; Becher=125
+Ehrmann Mousse au Chocolat | Ehrmann chocolate mousse | Ehrmann mousse de chocolate ; 200 ; 4 ; Becher=80
+Bonne Maman Crème Brûlée | Bonne Maman crème brûlée | Bonne Maman crème brûlée ; 290 ; 3.5 ; Becher=100
+Bonne Maman Mousse au Chocolat | Bonne Maman chocolate mousse | Bonne Maman mousse de chocolate ; 260 ; 5 ; Becher=70
+Bonne Maman Pot de Crème Schoko | Bonne Maman chocolate pot de crème | Bonne Maman crema de chocolate ; 180 ; 3.5 ; Becher=100
+Rote Grütze mit Vanillesoße (Becher) | Red berry pudding with vanilla sauce | Rote Grütze con salsa de vainilla ; 130 ; 1.5 ; Becher=200
+Vanillesoße (fertig) | Vanilla sauce (ready-made) | Salsa de vainilla (lista) ; 100 ; 3 ; EL=15 | Becher=500
+Schokoladensoße (fertig) | Chocolate sauce (ready-made) | Salsa de chocolate (lista) ; 300 ; 2.5 ; EL=20
+Karamellsoße (fertig) | Caramel sauce (ready-made) | Salsa de caramelo (lista) ; 330 ; 1.5 ; EL=20
 
 @Kuchen & Torten | Cakes & tarts | Tartas y pasteles ; 🍰
 Apfelkuchen gedeckt (Stück) | Covered apple pie (slice) | Tarta de manzana cubierta (porción) ; 260 ; 3 ; Stück=120

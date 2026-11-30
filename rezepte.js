@@ -1,7 +1,7 @@
-// Nuvio – Rezepte-Bibliothek. Diese Datei kannst du direkt bearbeiten (Anleitung steht direkt darunter).
+// Freezit – Rezepte-Bibliothek. Diese Datei kannst du direkt bearbeiten (Anleitung steht direkt darunter).
 window.NUVIO_REZEPTE = String.raw`
 # ============================================================================
-#  Nuvio – Rezept-Bibliothek
+#  Freezit – Rezept-Bibliothek
 # ============================================================================
 #  Jedes Rezept beginnt mit "## Name". Darunter folgen Felder "feld: wert".
 #
