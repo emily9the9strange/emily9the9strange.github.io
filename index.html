@@ -4424,12 +4424,13 @@ let curTab = "today", tabStack = [];
 
 // ----- Jahreszeiten-Hintergrund (nur Startseite) -----
 // Winter 12.11.–Ende Feb., Frühling 1.3.–31.5., Sommer 1.6.–9.9., Herbst 10.9.–11.11. Fehlt ein Bild, bleibt der normale Hintergrund.
-const SEASON_BG = { winter: { src: "bg/winter.webp", snow: true }, xmas: { src: "bg/weihnachten.webp", snow: true } };
+const SEASON_BG = { winter: { src: "bg/winter.webp", snow: true }, xmas: { src: "bg/weihnachten.webp", snow: true }, newyear: { src: "bg/neujahr.webp", snow: true } };
 // Fest-Hintergründe gehen vor – aber nur, wenn das Fest im Profil angehakt ist
 function firstAdvent(y) { const x = new Date(y, 11, 24); x.setDate(24 - x.getDay() - 21); return x; } // 4. Advent = letzter Sonntag vor dem 25.12.
 function bgKey(d = new Date()) {
   const md = (d.getMonth() + 1) * 100 + d.getDate();
   if (holOn("xmas") && d.getMonth() >= 10 && d >= firstAdvent(d.getFullYear()) && md <= 1229) return "xmas"; // 1. Advent bis 29.12.
+  if (holOn("xmas") && (md >= 1230 || md <= 102)) return "newyear"; // Silvester & Neujahr: 30.12. bis 2.1.
   return seasonKey(d);
 }
 function seasonKey(d = new Date()) {
@@ -4684,7 +4685,7 @@ renderAll();
 applySeasonBg();
 
 // ----- Startanimation: Jahreszeiten-Video, dann erscheint der Schriftzug -----
-const SEASON_INTRO = { winter: "bg/winter-intro.mp4", xmas: "bg/weihnachten-intro.mp4" };
+const SEASON_INTRO = { winter: "bg/winter-intro.mp4", xmas: "bg/weihnachten-intro.mp4", newyear: "bg/neujahr-intro.mp4" };
 (function splash() {
   const sp = $("#splash"); if (!sp) return;
   if (S.fancyBg === false) { sp.remove(); return; }
