@@ -2,7 +2,7 @@
 // Speichert nur die App-Dateien zwischen, damit die App offline läuft.
 // Es werden KEINE Nutzerdaten gesendet: alle Eingaben bleiben im Speicher des Geräts.
 // Bei jedem Update der App: VERSION erhöhen, dann holen sich die Geräte die neue Version.
-const VERSION = "nuvio-v66";
+const VERSION = "nuvio-v67";
 const FILES = ["./", "index.html", "manifest.webmanifest", "datenschutz.html",
   "freezit-192.png", "freezit-512.png", "freezit-maskable-192.png", "freezit-maskable-512.png", "freezit-180.png", "freezit-32.png",
   "lebensmittel.js", "rezepte.js", "bg/winter.webp", "bg/winter-intro.mp4", "bg/weihnachten.webp", "bg/weihnachten-intro.mp4", "bg/neujahr.webp", "bg/neujahr-intro.mp4", "bg/schriftzug-gross.webp",
