@@ -1456,7 +1456,7 @@ function drawHist() {
   sc.scrollLeft = oldSL ?? Math.max(0, nowX - 90);
   svgP.style.transition = "none"; follow(); requestAnimationFrame(() => { svgP.style.transition = ""; });
   // rechnerischer Verlauf (aus kcal, wie in der Fett-Bilanz): Startgewicht minus berechnetes Fett
-  let calc = null; { const { counted } = fatData(); if (counted.length) { const w0 = trendAt(counted[0].key); let cum = 0; calc = [[parseKey(counted[0].key).getTime(), w0]]; counted.forEach(x => { cum += x.fat / 1000; calc.push([parseKey(x.key).getTime() + DAY, w0 - cum]); }); } }
+  let calc = null; { const { counted } = fatData(); if (counted.length) { const w0 = weightAt(counted[0].key); /* gleicher Startpunkt wie die Fett-Bilanz */ let cum = 0; calc = [[parseKey(counted[0].key).getTime(), w0]]; counted.forEach(x => { cum += x.fat / 1000; calc.push([parseKey(x.key).getTime() + DAY, w0 - cum]); }); } }
   window.FC = { t0: tStart, lN, lG, lF, zone, HL, trend: TR, calc };
   $("#lgCyc").hidden = !S.cycleStart || S.cycleMode === "none"; $("#lgHol").hidden = !holidayWindows(t0, t1L).length; $("#lgWave").hidden = !showWave; $("#lgGoal").hidden = !showGoal;
   drawFat(); drawRoad();
@@ -4159,6 +4159,7 @@ const I18N = {
 "Die Prognose-Linie zeigt typische Wasser-Hochs": ["The forecast line shows typical water highs", "La línea de previsión muestra los picos típicos de agua"],
 "– das ist kein Fett und geht danach wieder runter.": ["– that isn't fat and goes back down afterwards.", "– no es grasa y luego vuelve a bajar."],
 "gesamt {0} kcal geplant": ["{0} kcal planned in total", "{0} kcal planificadas en total"], "🔍 Lupe": ["🔍 Zoom", "🔍 Lupa"], "← Verlauf": ["← Progress", "← Progreso"],
+"Tippe auf einen Punkt für Details. Zwei Finger hoch/runter: höher · links/rechts: breiter · schräg: alles größer.": ["Tap a point for details. Two fingers up/down: taller · left/right: wider · diagonal: zoom everything.", "Toca un punto para ver detalles. Dos dedos arriba/abajo: más alto · izquierda/derecha: más ancho · en diagonal: todo más grande."],
 "Tippe auf einen Punkt für Details. Wische in alle Richtungen, mit ＋ / − zoomst du.": ["Tap a point for details. Swipe in any direction, zoom with ＋ / −.", "Toca un punto para ver detalles. Desliza en cualquier dirección y usa ＋ / − para hacer zoom."],
 "Wirklich löschen?": ["Really delete?", "¿Borrar de verdad?"],
 "Feste": ["Festivals", "Fiestas"],
@@ -4567,7 +4568,7 @@ function wzPaint() {
 // beim seitlichen Wischen die Kurve im Blick behalten, wenn sie aus dem Bild rutscht
 function wzScroll() {
   const sc = $("#wzSc"), v = WZ.v;
-  if (v && v.fc && sc.scrollLeft !== WZ.lastSL) {
+  if (v && v.fc && !WZ.pinch && sc.scrollLeft !== WZ.lastSL) {
     WZ.lastSL = sc.scrollLeft;
     const tm = v.t0 + (sc.scrollLeft + sc.clientWidth / 2 - v.padL) / WZ.ppd * DAY, i = Math.round((tm - v.fc.t0) / DAY);
     let val = null;
@@ -4590,7 +4591,7 @@ function wzAxes() {
 }
 function wzInfo() {
   const box = $("#wzInfo"), L = W.list, i = L.findIndex(x => x.d === WZ.sel);
-  if (i < 0) { const fc = window.FC; box.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px"><div class="legend" style="margin:0"><span><i style="background:#a3abbb"></i>Gemessen</span><span><i class="lg-a"></i>Trend (Ø 4 Tage)</span>${fc && fc.calc ? `<span><i class="lg-s"></i>Rechnung (kcal)</span>` : ""}<span><i class="lg-s" style="opacity:.55"></i>Weiter wie bisher</span>${fc && fc.lG ? `<span><i class="lg-g"></i>Prognose bei Ziel</span>` : ""}${fc && fc.lF ? `<span><i style="background:#8e6bd6"></i>mit Festtagen &amp; Schwankungen</span>` : ""}</div><small>Tippe auf einen Punkt für Details. Wische in alle Richtungen, mit ＋ / − zoomst du.</small></div>`; return; }
+  if (i < 0) { const fc = window.FC; box.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px"><div class="legend" style="margin:0"><span><i style="background:#a3abbb"></i>Gemessen</span><span><i class="lg-a"></i>Trend (Ø 4 Tage)</span>${fc && fc.calc ? `<span><i class="lg-s"></i>Rechnung (kcal)</span>` : ""}<span><i class="lg-s" style="opacity:.55"></i>Weiter wie bisher</span>${fc && fc.lG ? `<span><i class="lg-g"></i>Prognose bei Ziel</span>` : ""}${fc && fc.lF ? `<span><i style="background:#8e6bd6"></i>mit Festtagen &amp; Schwankungen</span>` : ""}</div><small>Tippe auf einen Punkt für Details. Zwei Finger hoch/runter: höher · links/rechts: breiter · schräg: alles größer.</small></div>`; return; }
   const x = L[i], df = i > 0 ? x.kg - L[i - 1].kg : null;
   box.innerHTML = `<div><b data-notr>${fmt1(x.kg)} kg</b><br><span data-notr>${parseKey(x.d).toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" })}${df !== null ? ` · ${df <= 0 ? "−" : "+"}${fmt1(Math.abs(df))}` : ""}</span></div><button class="wzdel ${WZ.sure ? "sure" : ""}" id="wzDel">${WZ.sure ? "Wirklich löschen?" : "Eintrag löschen"}</button>`;
 }
@@ -4600,6 +4601,34 @@ $("#wzBack").addEventListener("click", closeWZoom);
 $("#wzHome").addEventListener("click", () => { closeWZoom(); showTab("today"); });
 $("#wzReset").addEventListener("click", () => { WZ.sel = null; WZ.sure = false; wzReset(); });
 $("#wzIn").addEventListener("click", () => wzZoom(1.4));
+// Zwei-Finger-Zoom: hoch/runter streckt die Höhe, links/rechts die Breite, schräg vergrößert alles
+{
+  const sc = $("#wzSc"); let P = null, raf = 0;
+  const two = e => { const r = sc.getBoundingClientRect(), [a, b] = e.touches; return { dx: Math.abs(a.clientX - b.clientX), dy: Math.abs(a.clientY - b.clientY), cx: (a.clientX + b.clientX) / 2 - r.left, cy: (a.clientY + b.clientY) / 2 - r.top }; };
+  sc.addEventListener("touchstart", e => {
+    if (e.touches.length !== 2 || !WZ.v) return;
+    const t = two(e), v = WZ.v, ang = Math.atan2(t.dy, t.dx) * 180 / Math.PI; // 0° = waagrecht, 90° = senkrecht
+    P = { ...t, d: Math.hypot(t.dx, t.dy), mode: ang > 62 ? "y" : ang < 28 ? "x" : "xy", ppd: WZ.ppd, ppk: WZ.ppk,
+      ax: (sc.scrollLeft + t.cx - v.padL) / WZ.ppd, ay: (sc.scrollTop + t.cy - v.padT) / WZ.ppk };
+    WZ.pinch = true; e.preventDefault();
+  }, { passive: false });
+  sc.addEventListener("touchmove", e => {
+    if (!P || e.touches.length !== 2) return;
+    e.preventDefault();
+    const t = two(e);
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const fx = P.mode === "y" ? 1 : P.mode === "x" ? t.dx / Math.max(30, P.dx) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
+      const fy = P.mode === "x" ? 1 : P.mode === "y" ? t.dy / Math.max(30, P.dy) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
+      const nd = Math.max(6, Math.min(400, P.ppd * fx)), nk = Math.max(8, Math.min(1500, P.ppk * fy));
+      if (Math.abs(nd - WZ.ppd) < .01 && Math.abs(nk - WZ.ppk) < .01) return;
+      WZ.ppd = nd; WZ.ppk = nk; drawWZ(false);
+      const v = WZ.v; sc.scrollLeft = v.padL + P.ax * nd - t.cx; sc.scrollTop = v.padT + P.ay * nk - t.cy; // Punkt zwischen den Fingern bleibt stehen
+      WZ.lastSL = sc.scrollLeft; wzPaint();
+    });
+  }, { passive: false });
+  const end = e => { if (P && e.touches.length < 2) { P = null; setTimeout(() => { WZ.pinch = false; WZ.lastSL = sc.scrollLeft; }, 50); } };
+  sc.addEventListener("touchend", end); sc.addEventListener("touchcancel", end);
+}
 { let rq = 0; $("#wzSc").addEventListener("scroll", () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(wzScroll); }, { passive: true }); }
 $("#wzOut").addEventListener("click", () => wzZoom(1 / 1.4));
 $("#wz").addEventListener("click", e => {
