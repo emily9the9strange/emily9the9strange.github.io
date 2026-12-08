@@ -4517,7 +4517,7 @@ function drawWZ(keep) {
   const X = t => padL + (t - t0) / DAY * WZ.ppd, Y = v => padT + (kmax - v) * WZ.ppk; WZ.X = X; WZ.Y = Y;
   const step = [.1, .2, .5, 1, 2].find(st => st * WZ.ppk >= 34) || 5;
   let cx0, cy0; if (keep && WZ.lastX && sc.querySelector(".wzspace")) { cx0 = (sc.scrollLeft + sc.clientWidth / 2 - WZ.lastX.padL) / WZ.lastX.ppd; cy0 = (sc.scrollTop + sc.clientHeight / 2 - padT) / WZ.lastX.ppk; }
-  sc.innerHTML = `<div class="wzspace" style="position:relative;width:${Wd}px;height:${Hh}px"><svg class="wzv" style="position:absolute;left:0;top:0" role="img" aria-label="Gewichtseinträge vergrößert"></svg></div>`;
+  sc.innerHTML = `<div class="wzspace" style="position:relative;width:${Wd}px;height:${Hh}px"><svg class="wzv" style="position:absolute;left:0;top:0;will-change:transform" role="img" aria-label="Gewichtseinträge vergrößert"></svg></div>`;
   WZ.v = { L, ts, t0, t1, kmin, kmax, padT, padL, Wd, Hh, step, fc, FD };
   WZ.ax = { kmin, kmax, step, t0, t1 };
   if (cx0 != null) { sc.scrollLeft = padL + cx0 * WZ.ppd - sc.clientWidth / 2; sc.scrollTop = padT + cy0 * WZ.ppk - sc.clientHeight / 2; }
@@ -4612,21 +4612,36 @@ $("#wzIn").addEventListener("click", () => wzZoom(1.4));
       ax: (sc.scrollLeft + t.cx - v.padL) / WZ.ppd, ay: (sc.scrollTop + t.cy - v.padT) / WZ.ppk };
     WZ.pinch = true; e.preventDefault();
   }, { passive: false });
+  // während der Geste nur das fertige Bild strecken (flüssig), erst beim Loslassen neu zeichnen
+  const fac = t => {
+    const fx = P.mode === "y" ? 1 : P.mode === "x" ? t.dx / Math.max(30, P.dx) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
+    const fy = P.mode === "x" ? 1 : P.mode === "y" ? t.dy / Math.max(30, P.dy) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
+    return [Math.max(6, Math.min(400, P.ppd * fx)), Math.max(8, Math.min(1500, P.ppk * fy))];
+  };
   sc.addEventListener("touchmove", e => {
     if (!P || e.touches.length !== 2) return;
     e.preventDefault();
-    const t = two(e);
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      const fx = P.mode === "y" ? 1 : P.mode === "x" ? t.dx / Math.max(30, P.dx) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
-      const fy = P.mode === "x" ? 1 : P.mode === "y" ? t.dy / Math.max(30, P.dy) : Math.hypot(t.dx, t.dy) / Math.max(30, P.d);
-      const nd = Math.max(6, Math.min(400, P.ppd * fx)), nk = Math.max(8, Math.min(1500, P.ppk * fy));
-      if (Math.abs(nd - WZ.ppd) < .01 && Math.abs(nk - WZ.ppk) < .01) return;
-      WZ.ppd = nd; WZ.ppk = nk; drawWZ(false);
-      const v = WZ.v; sc.scrollLeft = v.padL + P.ax * nd - t.cx; sc.scrollTop = v.padT + P.ay * nk - t.cy; // Punkt zwischen den Fingern bleibt stehen
-      WZ.lastSL = sc.scrollLeft; wzPaint();
+    P.last = two(e);
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0; if (!P) return;
+      const t = P.last, [nd, nk] = fac(t), sx = nd / P.ppd, sy = nk / P.ppk, svg = sc.querySelector(".wzv"); if (!svg) return;
+      const ox = sc.scrollLeft + P.cx - parseFloat(svg.style.left), oy = sc.scrollTop + P.cy - parseFloat(svg.style.top);
+      svg.style.transformOrigin = `${ox}px ${oy}px`;
+      svg.style.transform = `translate(${t.cx - P.cx}px,${t.cy - P.cy}px) scale(${sx},${sy})`;
+      P.nd = nd; P.nk = nk;
     });
   }, { passive: false });
-  const end = e => { if (P && e.touches.length < 2) { P = null; setTimeout(() => { WZ.pinch = false; WZ.lastSL = sc.scrollLeft; }, 50); } };
+  const end = e => {
+    if (!P || e.touches.length >= 2) return;
+    const Q = P; P = null; cancelAnimationFrame(raf); raf = 0;
+    if (Q.nd) {
+      const t = Q.last; WZ.ppd = Q.nd; WZ.ppk = Q.nk; drawWZ(false);
+      const v = WZ.v; sc.scrollLeft = v.padL + Q.ax * Q.nd - t.cx; sc.scrollTop = v.padT + Q.ay * Q.nk - t.cy; // Punkt zwischen den Fingern bleibt stehen
+      wzPaint();
+    }
+    setTimeout(() => { WZ.pinch = false; WZ.lastSL = sc.scrollLeft; }, 50);
+  };
   sc.addEventListener("touchend", end); sc.addEventListener("touchcancel", end);
 }
 { let rq = 0; $("#wzSc").addEventListener("scroll", () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(wzScroll); }, { passive: true }); }
