@@ -25,6 +25,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,syst
 body{padding-bottom:92px;min-height:100vh}
 /* Startanimation */
 #splash{position:fixed;inset:0;z-index:200;background:#92cfe9 center/cover no-repeat;display:flex;align-items:flex-start;justify-content:center;transition:opacity .45s ease}
+.emptyadd{display:block;width:100%;background:transparent;font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.emptyadd:active{transform:scale(.98)}.emptyadd .eapill{display:table;margin:12px auto 0;padding:8px 16px;border-radius:999px;background:var(--accent);color:#1f2a44;font-weight:800;font-size:14px}
 #splash.out{opacity:0;pointer-events:none}
 #splash video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
 #splash video.on{opacity:1}
@@ -1104,7 +1105,7 @@ function renderToday() {
   $("#qSnack").textContent = S.snacks.length ? S.snacks.length + " Snacks" : "noch leer";
   renderTodayPlan(); if (fridgeOpen()) renderFridge();
   const L = $("#todayList");
-  if (!today.entries.length) { L.innerHTML = `<div class="empty"><span class="e"><i class="ico teller" aria-hidden="true"></i></span>Noch nichts eingetragen.<br>Nimm was aus dem Vorrat oder der Snackbar.</div>`; return; }
+  if (!today.entries.length) { L.innerHTML = `<button type="button" class="empty emptyadd" id="emptyAdd"><span class="e"><i class="ico teller" aria-hidden="true"></i></span>Noch nichts eingetragen.<br>Nimm was aus dem Vorrat oder der Snackbar.<span class="eapill">🔍 <span>Eintragen</span></span></button>`; $("#emptyAdd").onclick = () => $("#btnCustom").click(); return; }
   L.innerHTML = today.entries.slice().reverse().map(e => {
     const img = S.photos.ok && ((e.snackId && imgs[e.snackId]) || (e.photo && imgs["g_" + e.photo]));
     const bg = img ? `background-image:url(${img})` : `background:${e.src === "freezer" ? "var(--ice)" : e.src === "snack" ? grad(e.name) : "var(--bg)"}`;
