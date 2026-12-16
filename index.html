@@ -2303,7 +2303,7 @@ function ingSearch(q, max = 8) {
   const qq = ingNormSyn(q); if (!qq) return [];
   const toks = qq.split(" ").filter(Boolean), out = [];
   for (const n of allIngNames()) {
-    const h = ingNormSyn(n), hb = " " + h + " "; let sc = 0, ok = true;
+    const h = ingNormSyn(LANG === "de" ? n : T(n) + " " + n), hb = " " + h + " "; let sc = 0, ok = true; // auch in der App-Sprache suchen
     for (const t of toks) { if (hb.includes(" " + t)) sc += hb.includes(" " + t + " ") ? 6 : 4; else if (h.includes(t)) sc += 2; else if (t.length > 3 && fuzzyIn(t, h)) sc += 1; else { ok = false; break; } }
     if (!ok) continue; if (h.startsWith(toks[0])) sc += 3; if (/\(roh\)|\(trocken\)/.test(n)) sc += .5; out.push([sc - n.length / 50, n]);
   }
