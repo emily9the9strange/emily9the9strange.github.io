@@ -11127,4 +11127,78 @@ zubereitung:
 1. Kürbis in Spalten schneiden, mit Zwiebel, Öl, Rosmarin und Honig mischen.
 2. Bei 200 °C 30 Minuten backen.
 3. Mit Feta und Kürbiskernen bestreuen.
+
+# ---------------------------------------------------------------------------
+#  Emys Lieblingsrezepte (Featured im Kochbuch)
+# ---------------------------------------------------------------------------
+## Emys Bolognese
+id: t_emy_bolo
+en: Emy's bolognese
+es: Boloñesa de Emy
+emoji: 🍝
+bild: bolo
+typ: sauce
+beilage: nudeln
+portionen: 6
+tags: emy, featured, hackfleisch, mealprep, einfrieren
+zutaten:
+- Rinderhack: 250 g
+- Veggie-Hack: 200 g
+- Champignons: 250 g
+- Zucchini: 250 g
+- Karotten: 150 g
+- Passierte Tomaten: 700 g
+zubereitung:
+1. Karotten, Zucchini und Champignons klein würfeln.
+2. Rinderhack und Veggie-Hack in einer großen Pfanne krümelig anbraten.
+3. Das Gemüse dazugeben und ein paar Minuten mitbraten.
+4. Passierte Tomaten dazugießen, kräftig würzen und mindestens 20 Minuten köcheln lassen.
+5. Mit Nudeln essen oder portionsweise einfrieren.
+
+## Emys Brokkoliauflauf
+id: t_emy_brokkoli
+en: Emy's broccoli bake
+es: Gratinado de brócoli de Emy
+emoji: 🥦
+bild: brokkoli
+typ: gericht
+portionen: 4
+tags: emy, featured, vegetarisch, ofen, nudeln, mealprep
+zutaten:
+- Nudeln (trocken): 120 g pro Portion
+- Brokkoli: 600 g
+- Sahne (30 %): 200 g
+- Käse gerieben: 150 g
+- Speisestärke: 15 g
+zubereitung:
+1. Ofen auf 200 °C vorheizen.
+2. Nudeln knapp bissfest kochen, Brokkoli in Röschen teilen und die letzten 3 Minuten mitkochen.
+3. Sahne mit der Speisestärke glatt rühren und mit Salz, Pfeffer und Muskat würzen.
+4. Nudeln und Brokkoli in eine Auflaufform geben, Sahne darübergießen und mit Käse bestreuen.
+5. Etwa 20 Minuten überbacken, bis der Käse goldbraun ist.
+
+## Emys Linsensuppe
+id: t_emy_linsen
+en: Emy's lentil soup
+es: Sopa de lentejas de Emy
+emoji: 🍲
+bild: linsen
+typ: gericht
+portionen: 6
+tags: emy, featured, linsen, suppe, eintopf, mealprep, einfrieren
+zutaten:
+- Linsen (trocken): 250 g
+- Kartoffeln: 500 g
+- Karotten: 200 g
+- Suppengemüse: 300 g
+- Wiener Würstchen: 300 g
+- Suppengewürz / Brühe: 15 g
+- Öl: 15 g
+- Wasser: 1500 g
+zubereitung:
+1. Kartoffeln, Karotten und Suppengemüse würfeln.
+2. Alles in etwas Öl kurz anschwitzen.
+3. Linsen, Wasser und Brühe dazugeben und etwa 30 Minuten köcheln, bis die Linsen weich sind.
+4. Würstchen in Scheiben schneiden und die letzten 5 Minuten in der Suppe warm werden lassen.
+5. Mit Salz, Pfeffer und einem Schuss Essig abschmecken.
 `;
