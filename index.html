@@ -670,6 +670,10 @@ body.kb .grab{display:none}
 .fpsearch{margin:4px 0 10px}
 .fatseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fatseg button{padding:6px 11px;border-radius:999px;background:var(--bg);font-weight:800;font-size:13px;color:var(--muted)}.fatseg button.act{background:var(--ink);color:#fff}
 .fatstart{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px;font-weight:700;font-size:14px}.fatstart input{flex:0 0 auto}.fatstart small{flex-basis:100%;color:var(--muted);font-weight:600;font-size:12.5px}
+.fc-dish{flex:none;width:62px;height:62px;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(31,42,68,.15)}.fc-dish .fc-dimg{width:100%;height:100%}
+.byline{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;margin:4px 0 10px;border-radius:14px;background:linear-gradient(120deg,#eef8ff,#fff7d9);border:1px solid #d7ebf7;font-size:14px}.byline img{width:34px;height:34px;border-radius:50%;object-fit:cover}.byline>span{flex:1}.byline i{font-style:normal;color:var(--muted);font-size:18px}
+.stepmedia{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin:8px 0 4px;background:#000}
+.iglink{display:block;text-align:center;text-decoration:none;margin:4px 0 12px}
 .igrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
 .icard{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;text-align:left}
 .icard .icimg{width:96px;height:96px;border-radius:14px;flex:none}.icard .icb{min-width:0;flex:1}.icard b{display:block;font-size:16px;line-height:1.2}.icard small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
@@ -2418,7 +2422,12 @@ function renderSuggestions() {
 }
 // ---------- Featured: Leute, die Rezepte beisteuern (hier fest eingetragen) ----------
 // Neue Person: einfach einen Eintrag ergänzen. since = ab wann, days = so viele Tage wird sie zuerst gezeigt.
-// recipes: [Rezept-ID aus rezepte.txt, seit-Datum] – ein neues Rezept ist newDays Tage lang „Gericht des Tages“, danach wird täglich gewechselt.
+// recipes: [Rezept-ID aus rezepte.txt, seit-Datum, Extras] – ein neues Rezept ist newDays Tage lang „Gericht des Tages“, danach wird täglich gewechselt.
+// Extras (alles freiwillig): { cover: "feature/emy/bolo.webp",            ← Foto vom fertigen Gericht
+//                             steps: { 2: "feature/emy/bolo-2.webp",       ← Zwischenfoto zu Schritt 2
+//                                      4: "feature/emy/bolo-4.mp4" },      ← oder ein kurzes Video (.mp4)
+//                             link: "https://www.instagram.com/p/…" }      ← Anleitung/Video auf Instagram
+// Fotos & Videos liegen im Ordner feature/ und werden mit der App ausgeliefert – es wird nichts von Instagram geladen.
 const FEATURED = [
   { id: "emy", name: "Emy", title: ["Emys Lieblingsrezepte", "Emy's favourite recipes", "Las recetas favoritas de Emy"], sub: ["von der Freezit-Gründerin", "from Freezit's founder", "de la fundadora de Freezit"],
     text: ["Hi, ich bin Emy! Diese Gerichte koche ich immer wieder vor – sie sind bei mir eigentlich immer im Tiefkühler.", "Hi, I'm Emy! I cook these dishes again and again – there's pretty much always some in my freezer.", "¡Hola, soy Emy! Estos platos los preparo una y otra vez: casi siempre tengo alguno en el congelador."],
@@ -2445,6 +2454,11 @@ const FEATURED = [
         ing: [["100 g Kernel (frisch kompiliert)", "100 g kernels (freshly compiled)", "100 g de kernel (recién compilado)"], ["2 EL Öl ohne Speicherleck", "2 tbsp oil without memory leak", "2 cucharadas de aceite sin fugas de memoria"], ["Salz nach dem Update", "salt after the update", "sal después de actualizar"]],
         steps: [["Topf auf Betriebstemperatur bringen.", "Bring the pot to operating temperature.", "Pon la olla a temperatura de servicio."], ["Kernel dazu, Deckel drauf – auf keinen Fall in Panik geraten!", "Add the kernels, lid on – whatever you do, don't panic!", "Añade el kernel y tapa: ¡que no cunda el pánico!"], ["Warten, bis alles gepoppt ist, dann neu starten … äh, salzen.", "Wait until everything has popped, then reboot … er, salt.", "Espera a que todo explote y luego reinicia… digo, sala."]] } ] },
 ];
+// Zu welchem Featured-Rezept gehört welche Person + Extras
+function featInfo(tid) { for (const f of FEATURED) for (const r of f.recipes || []) if (r[0] === tid) return { f, x: r[2] || {} }; return null; }
+// Gerichtsfoto (cover) als Bild des Rezepts verwenden
+setTimeout(() => FEATURED.forEach(f => (f.recipes || []).forEach(([id, , x]) => { const t = x && x.cover && REC_TEMPLATES.find(y => y.id === id); if (t) { t.foto = x.cover; t.fotoAuto = false; } })), 0);
+const stepMedia = src => /\.(mp4|webm|mov)$/i.test(src) ? `<video class="stepmedia" src="${esc(src)}" controls playsinline preload="metadata" muted></video>` : `<img class="stepmedia" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
 // Platzhalter-Avatar (Silhouette mit Fragezeichen)
 const phAvatar = col => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="${col}"/><circle cx="60" cy="46" r="22" fill="#fff" opacity=".9"/><path d="M20 120c4-26 20-38 40-38s36 12 40 38z" fill="#fff" opacity=".9"/><text x="60" y="56" text-anchor="middle" font-family="Arial" font-weight="700" font-size="28" fill="${col}">?</text></svg>`);
 const featImg = f => f.photo || phAvatar(f.color || "#7cc8f5"), featAv = f => f.avatar || featImg(f);
@@ -2468,7 +2482,7 @@ function renderFeatCard() {
   const box = $("#featCard"); if (!box) return;
   const f = featPeople()[0], dish = f && featDish(f); if (!f) { box.innerHTML = ""; return; }
   const favs = (S.favPeople || []).map(id => FEATURED.find(x => x.id === id)).filter(Boolean);
-  box.innerHTML = `<div class="featcard"><button type="button" class="fc-main" data-feat="${esc(f.id)}"><img class="fc-av" src="${esc(featAv(f))}" alt=""><span class="fc-t"><b data-notr>${esc(pickL(f.title))}</b><small>${dish ? `<span>Gericht des Tages:</span> <span>${esc(dish.name)}</span>` : `<span data-notr>${esc(pickL(f.sub))}</span>`}</small></span><span class="ib-go">›</span></button>${featLinks(f)}</div>
+  box.innerHTML = `<div class="featcard"><button type="button" class="fc-main" data-feat="${esc(f.id)}"><img class="fc-av" src="${esc(featAv(f))}" alt=""><span class="fc-t"><b data-notr>${esc(pickL(f.title))}</b><small>${dish ? `<span>Gericht des Tages:</span> <span>${esc(dish.name)}</span>` : `<span data-notr>${esc(pickL(f.sub))}</span>`}</small></span>${dish ? `<span class="fc-dish">${imgHtml(dish, "fc-dimg")}</span>` : `<span class="ib-go">›</span>`}</button>${featLinks(f)}</div>
     ${favs.length ? `<div class="favrow"><span class="favlbl">❤️ <span>Deine Lieblingsmenschen</span></span><div class="favlist">${favs.map(p => `<button type="button" class="favp" data-feat="${esc(p.id)}"><img src="${esc(featAv(p))}" alt=""><small data-notr>${esc(p.name)}</small></button>`).join("")}</div></div>` : ""}`;
 }
 // Seite einer Person: Foto, Text, Links, Rezepte – darunter weitere Köch:innen (keine anderen Rezeptvorschläge)
@@ -2478,7 +2492,7 @@ function featSheet(id) {
   const more = (f.recipes || []).map(([rid]) => REC_TEMPLATES.find(x => x.id === rid)).filter(t => t && t !== dish);
   const others = FEATURED.filter(x => x !== f && x.since <= dayKey()).sort((a, b) => !!a.placeholder - !!b.placeholder);
   openSheet(`<div class="feathero">${f.placeholder ? `<div class="fh-ph" style="background:${f.color}"><img src="${esc(featImg(f))}" alt=""></div>` : `<img class="fh-img" src="${esc(f.photo)}" alt="">`}
-      <button type="button" class="favbtn ${fav ? "on" : ""}" id="favTog" aria-label="Als Lieblingsmensch speichern">${fav ? "❤️" : "🤍"}</button>
+      <button type="button" class="favbtn ${fav ? "on" : ""}" id="favTog" data-featself="${esc(f.id)}" aria-label="Als Lieblingsmensch speichern">${fav ? "❤️" : "🤍"}</button>
       <div class="fh-txt"><b data-notr>${esc(pickL(f.title))}</b>${f.placeholder ? `<small class="fh-sub" data-notr>${esc(pickL(f.sub))}</small>` : ""}<p data-notr>${esc(pickL(f.text))}</p>${featLinks(f)}</div></div>
     ${dish ? `<div class="fsec"><span>⭐ Gericht des Tages</span></div><div class="igrid">${ideaCard(dish)}</div>` : ""}
     ${more.length ? `<div class="fsec"><span>Mehr von</span> <span data-notr>${esc(f.name)}</span></div><div class="igrid">${more.map(ideaCard).join("")}</div>` : ""}
@@ -2551,9 +2565,13 @@ function sugSheet(id, back, veganView) {
     <div class="dietrow">${d0 !== "all" ? `<span class="fzb ok">${dietLabel(d0)}</span>` : ""}${vv ? `<button type="button" class="vtog ${veganView ? "on" : ""}" id="sgVegan">🌱 ${veganView ? "Vegane Variante an" : "Vegane Variante ansehen"}</button>` : ""}</div>
     ${freezeHtml(t)}${al.length ? `<p class="fzline no">⚠️ <span>Enthält:</span> ${al.map(a => `<b>${ALLERGENS[a][0]}</b>`).join(", ")}</p>` : ""}
     <div class="rsec"><h4>Zutaten</h4><ul class="ingl">${t.ing.map(i => { const sw = veganView && vv && vv.swaps.find(x => x[1] === i.n); return `<li><span>${esc(i.n)}${sw ? ` <small class="swp"><span>statt</span> <span>${esc(sw[0])}</span></small>` : ""}</span><b>${amt(i)}</b></li>`; }).join("")}</ul></div>
-    ${t.steps?.length ? `<div class="rsec"><h4>Zubereitung</h4><ol class="stepl">${t.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}
+    ${(() => { const fi = featInfo(t0.id); if (!fi) return t.steps?.length ? `<div class="rsec"><h4>Zubereitung</h4><ol class="stepl">${t.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : "";
+      const { f, x } = fi, sm = x.steps || {}, ig = x.link || f.links?.[0]?.[2], who = f.links?.[0]?.[1] || f.name;
+      return `<button type="button" class="byline" data-feat="${esc(f.id)}"><img src="${esc(featAv(f))}" alt=""><span><span>Rezept von</span> <b data-notr>${esc(f.name)}</b></span><i>›</i></button>
+        ${t.steps?.length ? `<div class="rsec"><h4>Zubereitung</h4><ol class="stepl">${t.steps.map((s, i) => `<li>${esc(s)}${sm[i + 1] ? stepMedia(sm[i + 1]) : ""}</li>`).join("")}</ol></div>` : `<p class="tip">Die Anleitung findest du bei <b data-notr>${esc(who)}</b>.</p>`}
+        ${ig ? `<a class="btn ghost iglink" href="${esc(ig)}" target="_blank" rel="noopener noreferrer">📸 ${x.link ? "Anleitung & Video auf Instagram" : `<span>Mehr von</span> <span data-notr>${esc(who)}</span> <span>auf Instagram</span>`}</a>` : ""}`; })()}
     <div class="actions"><button class="btn" id="sgCook">Jetzt kochen</button><button class="btn ghost" id="sgSave">Zu meinen Rezepten</button></div>`);
-  $("#sgBack").onclick = () => ideasSheet(back || "");
+  $("#sgBack").onclick = () => String(back || "").startsWith("@feat:") ? featSheet(back.slice(6) || "emy") : ideasSheet(back || "");
   if ($("#sgVegan")) $("#sgVegan").onclick = () => sugSheet(id, back, !veganView);
   $("#sgPhoto").onclick = () => photoPicker("📷 " + T(t.name), pid => { if (pid) S.tplPhotos[t.id] = pid; else delete S.tplPhotos[t.id]; saveS(); sugSheet(id, back, veganView); });
   $("#sgCook").onclick = () => cookSheet(null, "cook", tpl());
@@ -4811,6 +4829,7 @@ Object.assign(I18N, {"Was möchtest du tracken?": ["What do you want to track?",
 Object.assign(I18N, {"Name oder @Profil suchen": ["Search name or @profile", "Buscar nombre o @perfil"], "Niemand gefunden.": ["No one found.", "No se ha encontrado a nadie."]});
 Object.assign(I18N, {"2 Wo.": ["2 wk", "2 sem"], "3 Wo.": ["3 wk", "3 sem"], "1 Mon.": ["1 mo", "1 mes"], "2 Mon.": ["2 mo", "2 meses"], "Starttag": ["Start day", "Día de inicio"], "Dein Starttag": ["Your start day", "Tu día de inicio"], "Wähle das Datum, ab dem gerechnet werden soll – z. B. den Beginn deiner Diät. Du findest es auch im Profil.": ["Pick the date to count from – e.g. when your diet began. You'll also find it in your profile.", "Elige la fecha desde la que contar, p. ej. el inicio de tu dieta. También está en tu perfil."], "z. B. Beginn deiner Diät – ab hier rechnet die Fett-Bilanz": ["e.g. when your diet began – the fat balance counts from here", "p. ej. el inicio de tu dieta: el balance de grasa cuenta desde aquí"], "Starttag gespeichert": ["Start day saved", "Día de inicio guardado"], "Starttag entfernt": ["Start day removed", "Día de inicio eliminado"], "In diesem Zeitraum gibt es noch keine ganzen Tage mit Einträgen.": ["There are no full days with entries in this period yet.", "Aún no hay días completos con entradas en este periodo."]});
 Object.assign(I18N, {"Für {0} % der kcal liegen Nährwerte vor – die Werte mit ≥ sind also mindestens so hoch. Eigene Lebensmittel und Einträge von vor dem Update haben noch keine.": ["Nutrient values are available for {0} % of the kcal – so values marked ≥ are at least this high. Your own foods and entries from before the update don't have any yet.", "Hay valores nutricionales para el {0} % de las kcal, así que los valores con ≥ son como mínimo así de altos. Tus alimentos propios y las entradas de antes de la actualización aún no tienen."], "Die Verteilung oben bezieht sich nur auf die Einträge mit Nährwerten.": ["The split above only covers entries with nutrient values.", "El reparto de arriba solo tiene en cuenta las entradas con valores nutricionales."]});
+Object.assign(I18N, {"Rezept von": ["Recipe by", "Receta de"], "Anleitung & Video auf Instagram": ["Method & video on Instagram", "Preparación y vídeo en Instagram"], "auf Instagram": ["on Instagram", "en Instagram"], "Die Anleitung findest du bei": ["You'll find the method at", "Encontrarás la preparación en"]});
 const I18N_PHRASES = {
 "eingetragen": ["logged", "registrado"], "eingelagert": ["stored", "guardado"], "eingeplant": ["planned", "planificado"], "nachgekocht": ["cooked again", "cocinado otra vez"], "gegessen": ["eaten", "comido"], "weggegeben": ["given away", "regalado"], "entnommen": ["taken out", "sacado"],
 "löschen?": ["delete?", "¿eliminar?"], "löschen": ["delete", "eliminar"], "Portionen": ["servings", "raciones"], "Portion": ["serving", "ración"], "Boxen": ["boxes", "táperes"], "Box": ["box", "táper"], "Stück": ["pieces", "unidades"], "frei": ["free", "libre"], "verplant": ["planned", "planificado"], "da": ["left", "quedan"], "Eiw.": ["prot.", "prot."], "Eiweiß": ["protein", "proteína"],
@@ -4838,7 +4857,7 @@ document.addEventListener("click", e => {
   if (ds.redit) { e.stopPropagation(); return cookSheet(ds.redit, "edit"); }
   if (ds.cook) return cookSheet(ds.cook);
   if (ds.rnote) return notesSheet(ds.rnote);
-  if (ds.sug) return sugSheet(ds.sug, sheet.querySelector("#rq")?.value || "");
+  if (ds.sug) { const fh = sheet.querySelector("#favTog"); return sugSheet(ds.sug, fh ? "@feat:" + (sheet.querySelector("[data-featself]")?.dataset.featself || "") : sheet.querySelector("#rq")?.value || ""); }
   if (ds.pok) { const [k, id] = ds.pok.split("|"); return eatPlanned(k, id); }
   if (ds.pdel) { const [k, id] = ds.pdel.split("|"); const old = (P.days[k] || []).find(x => x.id === id); P.days[k] = (P.days[k] || []).filter(x => x.id !== id); saveP(); renderPlan(); renderToday(); if (old) toast("Aus dem Plan entfernt", () => { (P.days[k] = P.days[k] || []).push(old); saveP(); renderPlan(); renderToday(); }); return; }
   if (ds.padd) { const [k, sl] = ds.padd.split("|"); return planAddSheet(k, sl); }
