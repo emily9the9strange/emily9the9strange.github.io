@@ -1173,7 +1173,7 @@ let SUM = { days: {} }, sumLoaded = false; // Tages-Summen für Verlauf & Fett-B
 const normSum = d0 => { const d = dcopy(d0); return ({ days: d && d.days && typeof d.days === "object" ? d.days : {} }); };
 let pendingSum = {}, resolveSum; const sumReady = new Promise(r => resolveSum = r);
 async function loadSum() { if (sumLoaded) return; const d = online ? await fetchDoc("sums") : lsGet("sums"); SUM = normSum(d); sumLoaded = true; const pend = pendingSum; pendingSum = {}; for (const k in pend) setSum(k, pend[k]); resolveSum(); }
-function setSum(key, t) { if (!sumLoaded) { pendingSum[key] = t; return; } const v = { k: Math.round(t.k), p: Math.round(t.p), s: Math.round(t.s) }; if (t.n && t.nk) { v.n = nRound(t.n); v.nk = Math.round(t.nk); v.pn = Math.round(t.pn || 0); } const o = SUM.days[key]; if (o && JSON.stringify(o) === JSON.stringify(v)) return; if (!v.k) delete SUM.days[key]; else SUM.days[key] = v; const cut = dayKey(addDays(new Date(), -400)); for (const k in SUM.days) if (k < cut) delete SUM.days[k]; put("sums", JSON.parse(JSON.stringify(SUM))); }
+function setSum(key, t) { if (!sumLoaded) { pendingSum[key] = t; return; } const v = { k: Math.round(t.k), p: Math.round(t.p), s: Math.round(t.s) }; v.nv = 2; if (t.n && t.nk) { v.n = nRound(t.n); v.nk = Math.round(t.nk); v.pn = Math.round(t.pn || 0); } const o = SUM.days[key]; if (o && JSON.stringify(o) === JSON.stringify(v)) return; if (!v.k) delete SUM.days[key]; else SUM.days[key] = v; const cut = dayKey(addDays(new Date(), -400)); for (const k in SUM.days) if (k < cut) delete SUM.days[k]; put("sums", JSON.parse(JSON.stringify(SUM))); }
 const saveT = () => { put("day_" + viewKey, JSON.parse(JSON.stringify(today))); setSum(viewKey, totals(today)); };
 
 // ---------- render ----------
@@ -1223,7 +1223,32 @@ function renderTrackers() {
     const col = d[2] === "min" ? (r >= 1 ? "var(--good)" : "#7cc8f5") : (r > 1 ? "#ecc441" : r > .85 ? "#5bbcf2" : "#8fd3b6");
     return `<div class="stat"><div class="k">${d[1]}</div><div class="v">${k !== "p" && part ? "≈" : ""}${k === "sa" ? fmt1(v) : fmt(v)} / ${fmt(g)} g</div><div class="bar"><i style="width:${Math.min(100, r * 100)}%;background:${col}"></i></div></div>`; }).join("");
 }
-function totals(t = today) { return t.entries.reduce((a, e) => { const k = num(e.kcal); a.k += k; a.p += num(e.protein); if (e.src === "snack") a.s += k; if (e.n) { NK.forEach(x => a.n[x] += num(e.n[x])); a.nk += k; a.pn += num(e.protein); } return a; }, { k: 0, p: 0, s: 0, n: { f: 0, c: 0, z: 0, b: 0, sa: 0 }, nk: 0, pn: 0 }); }
+// Einträge ohne gespeicherte Nährwerte (z. B. von vor dem Update) nachträglich schätzen:
+// Name → Lebensmittel/Gericht/Snack finden, Menge über die kcal ableiten.
+let FOOD_BY_NAME = null; const ENTRY_N = new Map();
+function foodByName() { if (FOOD_BY_NAME) return FOOD_BY_NAME; FOOD_BY_NAME = new Map();
+  foodsBase().forEach(f => { if (!nut100(f.n) || !(f.k > 0)) return; [f.n, ...(f.i18n || [])].forEach(n => { const k = normTxt(n || ""); if (k && !FOOD_BY_NAME.has(k)) FOOD_BY_NAME.set(k, f); }); });
+  return FOOD_BY_NAME; }
+function guessFoodN(name, kcal) {
+  const m = foodByName(); let base = String(name || "").split(" · ")[0].split(" + ")[0];
+  const toks = normTxt(base).split(" ").filter(Boolean);
+  for (let i = 0; i < Math.min(5, toks.length); i++) { const f = m.get(toks.slice(i).join(" ")); if (f) return nScale(nut100(f.n), num(kcal) / f.k); }
+  return null;
+}
+function entryN(e) {
+  if (e.n) return e.n;
+  const key = (e.id || "") + "|" + e.name + "|" + e.kcal; if (ENTRY_N.has(key)) return ENTRY_N.get(key);
+  let n = null; const k = num(e.kcal);
+  if (k > 0) {
+    const d = e.dishId && S.dishes.find(x => x.id === e.dishId), sn = e.snackId && S.snacks.find(x => x.id === e.snackId);
+    if (d && dishN(d) && d.kcal) n = nScale(dishN(d), k / (num(d.kcal) + (e.name.includes(" + ") ? sideNut(sideById(d.withSide || d.needsSide)).k : 0) || k));
+    else if (sn && sn.n && sn.kcal) n = nScale(sn.n, k / num(sn.kcal));
+    if (!n) { const r = S.recipes.find(x => e.name.includes(stripKind(x.name))) || null; if (r && (e.src === "freezer" || e.src === "plan")) { const rn = rowsNut(r.ing.map(x => ({ n: x.n, g: x.pp ? x.pp * r.portions : x.g }))); if (rn.n && rn.ok > .6) { const rk = rowsTotals(r.ing.map(x => ({ n: x.n, g: x.pp ? x.pp * r.portions : x.g }))).k; if (rk) n = nScale(rn.n, k / rk); } } }
+    if (!n) n = guessFoodN(sn ? sn.name : e.name, k);
+  }
+  ENTRY_N.set(key, n); return n;
+}
+function totals(t = today) { return t.entries.reduce((a, e) => { const k = num(e.kcal); a.k += k; a.p += num(e.protein); if (e.src === "snack") a.s += k; const en = entryN(e); if (en) { e = { ...e, n: en }; NK.forEach(x => a.n[x] += num(e.n[x])); a.nk += k; a.pn += num(e.protein); } return a; }, { k: 0, p: 0, s: 0, n: { f: 0, c: 0, z: 0, b: 0, sa: 0 }, nk: 0, pn: 0 }); }
 function renderToday() {
   const d = new Date();
   $("#dateLbl").textContent = d.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
@@ -1367,7 +1392,14 @@ function initSnackDrag(G) {
 // ---------- Fortschritt ----------
 let histDays = []; // [{d:Date,key,k,p,s}] last 30 days, oldest first
 const sumChecked = new Set();
-let nutRange = "1";
+let nutRange = "1", nutFilling = false;
+// alte Tagessummen einmal mit Nährwerten neu berechnen
+async function backfillNut() {
+  if (nutFilling || !sumLoaded) return; const todo = Object.keys(SUM.days).filter(k => SUM.days[k] && SUM.days[k].k && SUM.days[k].nv !== 2 && k !== viewKey); if (!todo.length) return;
+  nutFilling = true;
+  try { for (const k of todo) { const t = totals(normT(await fetchDoc("day_" + k))); if (t.k) setSum(k, t); else SUM.days[k].nv = 2; } } finally { nutFilling = false; }
+  if ($("#v-hist").classList.contains("act")) renderHist();
+}
 function drawNut() {
   const box = $("#nutCard"); if (!box) return;
   $("#nutSeg").querySelectorAll("[data-nr]").forEach(b => b.classList.toggle("act", b.dataset.nr === nutRange));
@@ -1405,7 +1437,7 @@ async function renderHist() {
     if (t.k) setSum(k, t); return t;
   }));
   histDays = days.map((d, i) => ({ d, key: dayKey(d), k: data[i].k || 0, p: data[i].p || 0, s: data[i].s || 0, n: data[i].n || null, nk: data[i].nk || 0, pn: data[i].pn || 0 }));
-  drawHist(); drawNut();
+  drawHist(); drawNut(); backfillNut();
 }
 function age() { const d = new Date(); let a = d.getFullYear() - S.birthY; if (d.getMonth() + 1 < S.birthM) a--; return a; }
 const tdee = w => S.tdeeManual > 0 ? S.tdeeManual : tdeeCalc(w);
