@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.freezit.prepdiet",
+      "sha256_cert_fingerprints": [
+        "58:9F:D6:D5:2C:8C:77:70:F4:D2:D2:B8:3D:5A:88:98:10:0B:4F:79:72:B1:79:BA:09:A4:B4:E1:2B:E2:47:C1"
+      ]
+    }
+  }
+]
