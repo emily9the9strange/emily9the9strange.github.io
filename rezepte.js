@@ -11201,4 +11201,50 @@ zubereitung:
 3. Linsen, Wasser und Brühe dazugeben und etwa 30 Minuten köcheln, bis die Linsen weich sind.
 4. Würstchen in Scheiben schneiden und die letzten 5 Minuten in der Suppe warm werden lassen.
 5. Mit Salz, Pfeffer und einem Schuss Essig abschmecken.
+
+## Ofenchampignons mit Knoblauch-Dip
+en: Oven-baked mushrooms with garlic dip
+es: Champiñones al horno con salsa de ajo
+emoji: 🍄
+typ: gericht
+portionen: 4
+tags: vegetarisch, pilze, ofen, weihnachtsmarkt, low carb, champignons
+zutaten:
+- Champignons: 1000 g
+- Olivenöl: 30 g
+- Knoblauch: 15 g
+- Saure Sahne (10 %): 200 g
+- Joghurt 1,5 %: 150 g
+- Schnittlauch: 10 g
+- Zitronensaft: 10 g
+zubereitung:
+1. Ofen auf 220 °C Ober-/Unterhitze vorheizen. Champignons putzen, große halbieren.
+2. Pilze mit Olivenöl, der Hälfte vom Knoblauch, Salz und Pfeffer mischen und auf einem Blech verteilen.
+3. Etwa 20 Minuten backen, bis sie goldbraun sind. Zwischendurch einmal wenden.
+4. Für den Dip saure Sahne, Joghurt, restlichen Knoblauch, Schnittlauch und Zitronensaft verrühren, mit Salz abschmecken.
+5. Zum Vorkochen: Pilze und Dip getrennt in Boxen füllen. Die Pilze kurz im Ofen oder in der Pfanne aufwärmen, der Dip kommt kalt dazu.
+
+## Veganer Kaiserschmarrn
+en: Vegan kaiserschmarrn
+es: Kaiserschmarrn vegano
+emoji: 🥞
+bild: schmarrn
+typ: gericht
+portionen: 3
+tags: süß, österreichisch, vegan, vegetarisch
+zutaten:
+- Mehl: 200 g
+- Sojamilch: 350 g
+- Mineralwasser: 100 g
+- Zucker: 30 g
+- Vanillezucker: 8 g
+- Backpulver: 8 g
+- Rapsöl: 30 g
+- Rosinen: 30 g
+zubereitung:
+1. Mehl, Backpulver, Zucker und Vanillezucker mischen. Sojamilch und sprudeliges Mineralwasser einrühren, bis ein glatter, eher dicker Teig entsteht. 10 Minuten quellen lassen.
+2. Etwas Öl in einer großen Pfanne erhitzen, den Teig etwa 1 cm dick eingießen, Rosinen darüber streuen.
+3. Bei mittlerer Hitze backen, bis die Unterseite goldbraun ist. Vierteln, wenden und fertig backen.
+4. Mit zwei Pfannenwendern in Stücke reißen, mit restlichem Öl und einer Prise Zucker kurz karamellisieren lassen.
+5. Mit Puderzucker und Apfelmus servieren. Zum Vorkochen: abgekühlt einfrieren und in der Pfanne oder im Ofen wieder aufbacken.
 `;

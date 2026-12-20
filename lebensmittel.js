@@ -239,6 +239,7 @@ Sprossen (gemischt) | Mixed sprouts | Brotes variados ; 30 ; 3 ; Handvoll=20 ; N
 Zuckermais (Kolben, gekocht) | Cooked corn cob | Mazorca cocida ; 96 ; 3.4 ; Stück=180 ; N:1.5/17/3.5/2.7/0
 Mais (Dose, abgetropft) | Canned sweetcorn (drained) | Maíz en lata escurrido ; 80 ; 2.5 ; Dose=140 | EL=15 ; N:1.2/14/4/2.5/0.4
 Champignons (gebraten) | Fried mushrooms | Champiñones salteados ; 60 ; 3 ; Portion=150 ; N:4.5/1/0.5/2/0.3
+Ofenchampignons | Oven-baked mushrooms | Champiñones al horno ; 55 ; 3.2 ; Portion=200 | Stück=20 ; N:3.8/1.2/0.5/2.2/0.5
 Steinpilze (getrocknet) | Dried porcini | Boletus secos ; 300 ; 30 ; Handvoll=10 ; N:3/30/6/20/0.1
 Pilzmischung (TK) | Frozen mixed mushrooms | Setas variadas congeladas ; 25 ; 2.5 ; Portion=150 ; N:0.4/2/0.5/2.5/0
 Antipasti (Gemüse in Öl) | Vegetable antipasti in oil | Antipasti de verduras en aceite ; 150 ; 1.5 ; Portion=50 ; N:13/5/3/2/1
@@ -690,6 +691,7 @@ Omelett | Omelette | Tortilla francesa ; 160 ; 11 ; Portion=150 ; N:12/1.5/1.5/0
 Gekochtes Ei | Boiled egg | Huevo cocido ; 145 ; 12.5 ; Stück=60 ; N:10/0.7/0.7/0/0.35
 Pfannkuchen | Pancake | Tortita ; 190 ; 7 ; Stück=120 ; N:8/23/6/1/0.3
 Kaiserschmarrn | Kaiserschmarrn | Kaiserschmarrn ; 220 ; 7 ; Portion=300 ; N:9/28/12/1/0.2
+Kaiserschmarrn vegan | Vegan kaiserschmarrn | Kaiserschmarrn vegano ; 200 ; 5 ; Portion=250 ; N:7/29/9/1.3/0.4
 Germknödel | Yeast dumpling | Germknödel ; 260 ; 7 ; Stück=200 ; N:9/38/15/2/0.2
 Linsensuppe | Lentil soup | Sopa de lentejas ; 90 ; 6 ; Teller=350 ; N:3/10/1.5/3/0.7
 Erbsensuppe | Pea soup | Sopa de guisantes ; 90 ; 6 ; Teller=350 ; N:3/11/1.5/3/0.7
@@ -3037,6 +3039,7 @@ Sauce Tartare | Tartar sauce | Salsa tártara ; 450 ; 1 ; EL=15 ; N:47/7/5/0.3/1
 Tahini-Soße | Tahini sauce | Salsa de tahini ; 250 ; 7 ; EL=15 ; N:20/10/2/3/1
 
 @Vegetarisch & Vegan | Vegetarian & vegan | Vegetariano y vegano ; 🌱
+Ofenchampignons vegan (Mensa) | Oven-baked mushrooms, vegan (canteen) | Champiñones al horno veganos (comedor) ; 151 ; 2.7 ; Portion=200 ; N:15.3/0.6/0.4/1.8/0.6
 Tofu natur | Tofu (plain) | Tofu natural ; 120 ; 13 ; Portion=100 | Packung=200 ; N:7/1.5/0.5/2/0
 Räuchertofu | Smoked tofu | Tofu ahumado ; 160 ; 17 ; Portion=100 ; N:10/2/1/1/1.3
 Seitan | Seitan | Seitán ; 140 ; 25 ; Portion=100 ; N:2/9/1/1/1.2
@@ -3710,6 +3713,7 @@ Bockwurst | Bockwurst | Bockwurst ; 270 ; 12 ; Stück=100 ; N:23/1/0.5/0/2.2
 Steak im Brötchen | Steak in a bun | Filete en panecillo ; 250 ; 15 ; Stück=220 ; N:10/23/2/1.5/1
 Schaschlik-Spieß | Shashlik skewer | Brocheta shashlik ; 220 ; 16 ; Stück=180 ; N:13/5/3/1/1.2
 Champignons in Knoblauchsoße | Mushrooms in garlic sauce | Champiñones en salsa de ajo ; 110 ; 3 ; Schale=250 ; N:8/6/2/1.5/0.8
+Ofenchampignons mit Knoblauchsoße (Stand) | Oven-baked mushrooms with garlic sauce (stall) | Champiñones al horno con salsa de ajo (puesto) ; 105 ; 3 ; Schale=300 ; N:8.5/4.5/2/1.5/0.8
 Kartoffelpuffer mit Apfelmus (Stand) | Potato pancakes with apple sauce (stall) | Tortitas de patata con compota (puesto) ; 200 ; 3 ; Portion=300 ; N:9/26/8/2/0.5
 Reibekuchen (3 Stück) | Potato fritters (3) | Tortitas de patata (3) ; 230 ; 3 ; Portion=240 ; N:13/23/1/2.5/0.6
 Langos mit Knoblauch (Stand) | Lángos with garlic (stall) | Lángos con ajo (puesto) ; 330 ; 7 ; Stück=250 ; N:16/40/2/2/1

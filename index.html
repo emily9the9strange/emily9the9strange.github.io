@@ -227,6 +227,21 @@ body.nodrag-scroll{overflow:hidden;touch-action:none}
 .slim-bar{height:10px;background:rgba(255,255,255,.35);border-radius:6px;overflow:hidden;margin:7px 0 6px}
 .slim-bar i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width .5s,background .3s}
 .slim-bar i.over{background:var(--accent-deep)}
+.stat.tap,.herosum .tap{cursor:pointer}
+.pfwbtn{display:inline-flex;align-items:center;gap:4px;margin:6px 0 0;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.nutgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 8px}
+.nutgrid div{background:var(--bg);border-radius:12px;padding:7px 4px;text-align:center;display:flex;flex-direction:column}
+.nutgrid b{font-size:14px}.nutgrid span{font-size:10.5px;color:var(--muted);line-height:1.2;margin-top:2px;word-break:break-word}
+.ndchips{flex-wrap:wrap;margin-bottom:10px}
+.ndsum{font-size:15px;margin:0 2px 10px}.ndsum b{font-size:18px}.ndsum span{color:var(--muted)}
+.ndrow{display:grid;grid-template-columns:34px 1fr auto 40px;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
+.nde{font-size:22px;text-align:center}.ndn{display:flex;flex-direction:column;gap:5px;min-width:0}.ndt{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ndn i{display:block;height:5px;border-radius:3px;background:var(--accent)}.ndrow b{font-size:14px;white-space:nowrap}.ndrow small{color:var(--muted);font-size:12px;text-align:right}
+.snz{display:block;margin-top:5px;font-size:11px;font-weight:800;color:#ecc441;text-align:left;padding:0}
+.snz2{display:block;width:100%;margin:4px 0 6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;text-align:left;line-height:1.35}
+.snz2 b{color:var(--accent-deep)}
+.snz[hidden],.snz2[hidden]{display:none}
+#setSnack.flash{box-shadow:0 0 0 3px #ecc441;transition:box-shadow .3s}
 .slim-sub{font-size:12px;font-weight:700;opacity:.9}
 .snack.locked .ph{filter:saturate(.85)}
 .snack .over-tag{position:absolute;right:8px;bottom:8px;background:#fff;color:var(--accent-ink);font-weight:800;font-size:11px;padding:3px 7px;border-radius:999px}
@@ -784,10 +799,10 @@ i.fi{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;backgr
       </div>
       <div class="stats">
         <div class="stat"><div class="k">Mahlzeiten<small class="vleft" id="mealLeft" hidden></small></div><div class="v" id="mealNum">0 / 0</div><div class="bar"><i id="mealBar" style="width:0;background:#8fd3b6"></i></div></div>
-        <div class="stat" id="snkStat"><div class="k">Snacks</div><div class="v" id="snkNum">0 / 500</div><div class="bar"><i id="snkBar" style="width:0;background:#ffc36b"></i></div></div>
+        <div class="stat" id="snkStat"><div class="k">Snacks</div><div class="v" id="snkNum">0 / 500</div><div class="bar"><i id="snkBar" style="width:0;background:#ffc36b"></i></div><button type="button" class="snz" id="snkZ" hidden data-open-snack>Limit 0 · ändern ›</button></div>
         <div id="trkStats" style="display:contents"></div>
       </div>
-      <div class="herosum"><span>Gegessen <b id="eatenNum">0</b></span><span id="plannedWrap" hidden><span class="pdot"></span>Geplant <b id="plannedNum">0</b></span><span id="bothWrap" hidden>Zusammen <b id="bothNum">0</b></span></div>
+      <div class="herosum"><span class="tap" data-nutday="k">Gegessen <b id="eatenNum">0</b> ›</span><span id="plannedWrap" hidden><span class="pdot"></span>Geplant <b id="plannedNum">0</b></span><span id="bothWrap" hidden>Zusammen <b id="bothNum">0</b></span></div>
     </div>
     <div class="quick">
       <button class="qbtn" id="btnQuickTake"><span class="e"><i class="ico kzu" aria-hidden="true"></i></span><span>Aus dem Vorrat<small id="qFreezer">0 Portionen</small></span></button>
@@ -858,7 +873,7 @@ i.fi{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;backgr
       <div class="row"><label>Geschlecht</label><div class="seg"><button type="button" data-sex="f">weiblich</button><button type="button" data-sex="m">männlich</button></div></div>
       <div class="row"><label for="pfHeight">Größe (cm)</label><input type="number" id="pfHeight" inputmode="numeric"></div>
       <div class="row"><label for="pfBirth">Geburtsjahr</label><input type="number" id="pfBirth" inputmode="numeric"></div>
-      <div class="row"><label>Aktuelles Gewicht</label><span><b id="pfWeight"></b> <button class="lnk" data-tab="hist" style="font-size:12px">wiegen</button></span></div>
+      <div class="row"><label>Aktuelles Gewicht</label><span><b id="pfWeight"></b> <button type="button" class="pfwbtn" id="pfWeighNow">⚖️ Wiegen</button></span></div>
     </div>
 
     <div class="sect"><h2>Alltag</h2><span class="tip">ohne Sport</span></div>
@@ -962,6 +977,7 @@ i.fi{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.2em;backgr
       <div class="slim">
         <div class="slim-top"><b id="snkUsed">0 / 500 kcal</b><span id="snkBudget">Snack-Limit heute</span></div>
         <div class="slim-bar"><i id="snkBar2"></i></div>
+        <button type="button" class="snz2" id="snkZ2" hidden data-open-snack><span>Dein Snack-Limit steht auf 0.</span> <b>Im Profil ändern ›</b></button>
         <div class="slim-sub" id="snkDay">Tagesziel: noch – kcal frei</div>
       </div>
     </div>
@@ -1221,7 +1237,7 @@ function renderTrackers() {
   const t = totals(), part = t.k > 0 && t.nk < t.k * .95;
   box.innerHTML = S.home.slice(0, homeMax()).map(k => { const d = trkDef(k); if (!d) return ""; const g = trkGoal(k), v = trkVal(t, k), r = g ? v / g : 0;
     const col = d[2] === "min" ? (r >= 1 ? "var(--good)" : "#7cc8f5") : (r > 1 ? "#ecc441" : r > .85 ? "#5bbcf2" : "#8fd3b6");
-    return `<div class="stat"><div class="k">${d[1]}</div><div class="v">${k !== "p" && part ? "≈" : ""}${k === "sa" ? fmt1(v) : fmt(v)} / ${fmt(g)} g</div><div class="bar"><i style="width:${Math.min(100, r * 100)}%;background:${col}"></i></div></div>`; }).join("");
+    return `<div class="stat tap" data-nutday="${k}"><div class="k">${d[1]}</div><div class="v">${k !== "p" && part ? "≈" : ""}${k === "sa" ? fmt1(v) : fmt(v)} / ${fmt(g)} g</div><div class="bar"><i style="width:${Math.min(100, r * 100)}%;background:${col}"></i></div></div>`; }).join("");
 }
 // Einträge ohne gespeicherte Nährwerte (z. B. von vor dem Update) nachträglich schätzen:
 // Name → Lebensmittel/Gericht/Snack finden, Menge über die kcal ableiten.
@@ -1284,6 +1300,7 @@ function renderToday() {
   $("#snkNum").textContent = fmt(sk) + " / " + fmt(S.snackLimit);
   $("#snkBar").style.width = (S.snackLimit ? Math.min(100, sk / S.snackLimit * 100) : 0) + "%";
   $("#snkBar").style.background = sk >= S.snackLimit && S.snackLimit ? "#ecc441" : "#8fd3b6";
+  $("#snkZ").hidden = S.snackLimit > 0; // Hinweis bei Snack-Limit 0
   renderTrackers();
   const portions = S.dishes.reduce((a, x) => a + (x.count || 0), 0);
   const planned = Math.round(S.dishes.filter(x => x.count > 0).reduce((a, x) => a + Math.min(x.count, plannedCount(x.id)), 0) * 10) / 10;
@@ -1331,7 +1348,7 @@ function renderSnacks() {
   const left = S.goal - k, sLeft = S.snackLimit - sk;
   $("#snkUsed").textContent = `${fmt(sk)} / ${fmt(S.snackLimit)} kcal`;
   $("#snkBudget").textContent = sLeft >= 0 ? `noch ${fmt(sLeft)} kcal Snacks` : `${fmt(-sLeft)} kcal drüber`;
-  const b2 = $("#snkBar2"); b2.style.width = (S.snackLimit ? Math.min(100, sk / S.snackLimit * 100) : 0) + "%"; b2.classList.toggle("over", sLeft < 0);
+  const b2 = $("#snkBar2"); b2.style.width = (S.snackLimit ? Math.min(100, sk / S.snackLimit * 100) : 0) + "%"; b2.classList.toggle("over", sLeft < 0); $("#snkZ2").hidden = S.snackLimit > 0;
   $("#snkDay").textContent = left >= 0 ? `Tagesziel: noch ${fmt(left)} kcal frei` : `Tagesziel: ${fmt(-left)} kcal drüber`;
   const G = $("#snackGrid");
   let h = S.snacks.map(s => {
@@ -1521,8 +1538,7 @@ function trendSeries(L = W.list) {
 }
 function drawHist() {
   // settings fields
-  $("#setGoal").value = S.goal; $("#setProt").value = S.prot; $("#setSnack").value = S.snackLimit;
-  $("#setHeight").value = S.height; $("#setBirth").value = S.birthY; $("#setTarget").value = S.target ?? ""; $("#setCycle").value = S.cycleStart || ""; $("#setCycle").max = curDay; $("#setCycLen").value = S.cycleLen;
+  fillSetFields();
   { $("#sportName").textContent = sportTxt(); }
 
   // ----- kcal chart ----- (grün = im Ziel ±100 kcal, gelb = mehr als 100 kcal drüber)
@@ -1649,7 +1665,7 @@ function drawHist() {
   const wc = $("#wChart"), oldSL = wc.querySelector(".wcscroll")?.scrollLeft;
   const drift = zone && settles && def > 50 && eqW < zone.w ? lN.findIndex(v => v < zone.w) : -1;
   wc.innerHTML = `<div class="wcwrap"><div class="wcaxis" style="height:${PH}px"></div><div class="wcscroll"><div class="wcplot" style="width:${Wd}px;height:${PH}px"><svg width="${Wd}" height="${CH}" role="img" aria-label="Gewichtsverlauf und Prognose">${g}</svg></div><svg width="${Wd}" height="${pb}" aria-hidden="true">${mx}</svg></div>${zone ? `<div class="wczi" hidden>⚠ <span>${esc(zone.why)}</span></div>` : ""}</div>
-    <div class="wcfoot"><span>← → Wischen zeigt, wie es weitergeht.</span>${drift >= 0 ? `<span class="wcz"><span>Mit ${fmt(intake)} kcal rutschst du auf Dauer in den roten Bereich, ab ca.</span> <b data-notr>${new Date(tStart + drift * DAY).toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" })}</b>. <span>Spätestens bei ${fmt1(Math.ceil(zone.w))} kg solltest du auf ca. ${fmt(Math.round(tdee(Math.ceil(zone.w)) / 50) * 50)} kcal (Erhaltung) hochgehen.</span></span>` : ""}${zone && S.target && S.target < zone.w ? `<span class="wcz"><b>Dein Wunschgewicht liegt im roten Bereich.</b> <span>Bitte sprich vorher mit einer Ärztin oder einem Arzt.</span></span>` : ""}</div>`;
+    <div class="wcfoot"><span>← → Wischen zeigt, wie es weitergeht.</span>${drift >= 0 && drift <= 183 ? `<span class="wcz"><span>Mit ${fmt(intake)} kcal rutschst du auf Dauer in den roten Bereich, ab ca.</span> <b data-notr>${new Date(tStart + drift * DAY).toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" })}</b>. <span>Spätestens bei ${fmt1(Math.ceil(zone.w))} kg solltest du auf ca. ${fmt(Math.round(tdee(Math.ceil(zone.w)) / 50) * 50)} kcal (Erhaltung) hochgehen.</span></span>` : ""}${zone && S.target && S.target < zone.w ? `<span class="wcz"><b>Dein Wunschgewicht liegt im roten Bereich.</b> <span>Bitte sprich vorher mit einer Ärztin oder einem Arzt.</span></span>` : ""}</div>`;
   wc.querySelector(".wcplot").addEventListener("click", openWZoom);
   const sc = wc.querySelector(".wcscroll"), svgP = wc.querySelector(".wcplot svg"), axEl = wc.querySelector(".wcaxis"), zi = wc.querySelector(".wczi");
   const meas = L.map(x => [X(parseKey(x.d).getTime()), x.kg]);
@@ -1920,6 +1936,7 @@ function entrySheet(id) {
       <div class="qrowin"><button type="button" class="qpm" data-d="-0.5">−</button><input id="eq" inputmode="decimal" value="${fmtFrac(q)}"><button type="button" class="qpm" data-d="0.5">+</button></div></div>
     <div class="fld"><label>Name</label><input id="en" value="${esc(e.name)}"></div>
     <div class="two"><div class="fld"><label>kcal</label><input id="ek" inputmode="numeric" value="${e.kcal}"></div><div class="fld"><label>Eiweiß (g)</label><input id="ep" inputmode="numeric" value="${e.protein || ""}"></div></div>
+    <div class="enut" id="enut"></div>
     <p class="tip" style="margin:0 0 8px">Ändere die Menge – kcal, Eiweiß und Name passen sich an.</p>
     <div class="actions"><button class="btn" id="ok">Speichern</button><button class="btn danger" id="edel">Eintrag löschen</button><button class="btn ghost" id="cancel">Abbrechen</button></div>`);
   let nameTouched = false;
@@ -1928,6 +1945,7 @@ function entrySheet(id) {
     sheet.querySelectorAll("[data-q]").forEach(b => b.classList.toggle("act", +b.dataset.q === q));
     $("#ek").value = Math.round(per.k * q); $("#ep").value = Math.round(per.p * q) || "";
     if (!nameTouched) $("#en").value = nameFor(q);
+    $("#enut").innerHTML = nutLine(nScale(entryN(e), q / q0), !e.n);
   };
   sheet.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
     if (b.dataset.q) { q = +b.dataset.q; draw(); }
@@ -1940,7 +1958,37 @@ function entrySheet(id) {
   $("#ek").oninput = () => { per.k = num($("#ek").value) / q; };
   $("#ep").oninput = () => { per.p = num($("#ep").value) / q; };
   sheet.querySelectorAll("[data-q]").forEach(b => b.classList.toggle("act", +b.dataset.q === q));
+  $("#enut").innerHTML = nutLine(nScale(entryN(e), 1), !e.n);
 }
+// Nährstoffe eines Eintrags als kleine Kacheln
+function nutLine(n, est) {
+  if (!n) return `<p class="tip" style="margin:0 0 8px"><span>Für diesen Eintrag sind keine Nährwerte bekannt.</span></p>`;
+  return `<div class="nutgrid">${TRACK.filter(d => d[0] !== "p").map(d => `<div><b>${d[0] === "sa" ? fmt1(n[d[0]]) : fmt1(n[d[0]])} g</b><span>${{ c: "KH", b: "Ballastst." }[d[0]] || d[1]}</span></div>`).join("")}</div>${est ? `<p class="tip" style="margin:-2px 0 8px"><span>≈ aus Name und kcal geschätzt</span></p>` : ""}`;
+}
+// Tagesübersicht: woher kommen kcal / Eiweiß / Fett / Zucker …?
+function nutDaySheet(key) {
+  const KEYS = [["k", "kcal"], ...TRACK.map(d => [d[0], d[1]])];
+  const val = (e, k) => { if (k === "k") return num(e.kcal); if (k === "p") return num(e.protein); const n = entryN(e); return n ? num(n[k]) : null; };
+  const draw = () => {
+    const t = totals(), tot = key === "k" ? t.k : key === "p" ? t.p : t.n[key], d = trkDef(key), g = key === "k" ? S.goal : trkGoal(key), unit = key === "k" ? " kcal" : " g";
+    const f1 = v => key === "k" ? fmt(v) : fmt1(v);
+    const rows = today.entries.map(e => ({ e, v: val(e, key) })), known = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), unk = rows.filter(r => r.v == null);
+    const max = Math.max(...known.map(r => r.v), 0.001);
+    sheet.querySelector("#ndBody").innerHTML = `
+      <div class="qchips ndchips">${KEYS.map(([k, l]) => `<button type="button" class="qchip${k === key ? " act" : ""}" data-nk="${k}">${l}</button>`).join("")}</div>
+      <div class="ndsum"><b data-notr>${f1(tot)}${unit}</b> <span>von</span> <b data-notr>${fmt(g)}${unit}</b>${d && d[2] === "min" ? ` <span>(Ziel)</span>` : key !== "k" ? ` <span>(Grenze)</span>` : ""}</div>
+      ${known.length ? known.map(({ e, v }) => `<button type="button" class="ndrow" data-ndedit="${esc(e.id)}"><span class="nde">${esc(e.emoji || "🍽️")}</span><span class="ndn"><span class="ndt">${esc(e.name)}</span><i style="width:${Math.max(2, v / max * 100)}%"></i></span><b data-notr>${f1(v)}${unit}</b><small data-notr>${tot > 0 ? Math.round(v / tot * 100) : 0} %</small></button>`).join("") : `<p class="tip"><span>Noch nichts eingetragen.</span></p>`}
+      ${unk.length ? `<p class="tip" style="margin:10px 0 4px"><span>Ohne Nährwerte (nicht mitgezählt):</span> ${unk.map(r => esc(r.e.name)).join(", ")}</p>` : ""}
+      ${key !== "k" && key !== "p" && t.k > 0 && t.nk < t.k * .95 ? `<p class="tip" style="margin:4px 0 0"><span>Einige Werte sind aus Name und kcal geschätzt.</span></p>` : ""}`;
+  };
+  openSheet(`<h3>🔍 ${viewKey === curDay ? "Heute im Detail" : "Dieser Tag im Detail"}</h3><p class="tip" style="margin:-4px 0 10px">Woher kommt was? Tippe auf einen Eintrag, um ihn zu bearbeiten.</p><div id="ndBody"></div><div class="actions"><button class="btn ghost" id="cancel">Schließen</button></div>`);
+  sheet.onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.nk) { key = b.dataset.nk; draw(); }
+    else if (b.dataset.ndedit) { closeSheet(); setTimeout(() => entrySheet(b.dataset.ndedit), 250); }
+    else if (b.id === "cancel") closeSheet(); };
+  draw();
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-nutday]"); if (t) nutDaySheet(t.dataset.nutday); });
 // Snack antippen → Menge wählen
 function snackQtySheet(id) {
   const s = S.snacks.find(x => x.id === id); if (!s) return;
@@ -3832,11 +3880,15 @@ const TOUR = [
   { icon: `<i class="ico jan" aria-hidden="true"></i>`, t: ["Planer", "Planner", "Planificador"], d: ["Plane deine Woche mit dem, was im Vorrat ist. <b>✨ Vorschläge</b> füllt freie Mahlzeiten passend zu deinem Tagesziel.", "Plan your week with what's in your pantry. <b>✨ Suggestions</b> fills open meals to fit your daily goal.", "Planifica tu semana con lo que tienes en la despensa. <b>✨ Sugerencias</b> rellena las comidas libres según tu objetivo diario."] },
   { icon: `<i class="ico snack" aria-hidden="true"></i>`, t: ["Snackbar", "Snack bar", "Snacks"], d: ["Speichere deine Lieblingssnacks und hab dein Snack-Limit im Blick. Für einmalige Snacks gibt's <b>Snack jetzt essen</b> – ohne ihn zu speichern.", "Save your favourite snacks and keep an eye on your snack limit. For one-off snacks use <b>Eat a snack now</b> – without saving it.", "Guarda tus snacks favoritos y vigila tu límite de snacks. Para algo puntual usa <b>Comer un snack ahora</b>, sin guardarlo."] },
   { icon: `<i class="ico chart" aria-hidden="true"></i>`, t: ["Verlauf", "Progress", "Progreso"], d: ["Trag dein Gewicht ein. Der Trend glättet Schwankungen, die Prognose zeigt, wohin es geht. Tipp auf die Grafik für die Lupe – mit zwei Fingern kannst du zoomen. Unter <b>Nährstoffe</b> siehst du Fett, Zucker & Co.", "Log your weight. The trend smooths out ups and downs, the forecast shows where you're heading. Tap the chart for the magnifier – zoom with two fingers. <b>Nutrients</b> shows fat, sugar and more.", "Anota tu peso. La tendencia suaviza las oscilaciones y la previsión muestra hacia dónde vas. Toca el gráfico para la lupa: haz zoom con dos dedos. En <b>Nutrientes</b> ves grasa, azúcar y más."] },
-  { icon: "🔒", t: ["Deine Daten bleiben bei dir", "Your data stays with you", "Tus datos se quedan contigo"], d: ["Alles wird nur auf deinem Handy gespeichert. Kein Konto, keine Werbung, kein Tracking. Im Profil stellst du Ziele, Sport und Alltag ein.", "Everything is stored only on your phone. No account, no ads, no tracking. Set your goals, sport and daily routine in your profile.", "Todo se guarda solo en tu móvil. Sin cuenta, sin anuncios, sin seguimiento. En el perfil ajustas tus objetivos, deporte y rutina."] },
+  { icon: "🔒", t: ["Deine Daten bleiben bei dir", "Your data stays with you", "Tus datos se quedan contigo"], d: ["Alles wird nur auf deinem Handy gespeichert. Kein Konto, keine Werbung, kein Tracking. Im Profil stellst du Ziele, Snack-Limit, Mahlzeiten, Sport und Alltag ein.<br><br><b>Alle Werte kannst du dort jederzeit ändern</b> – nichts davon ist endgültig.", "Everything is stored only on your phone. No account, no ads, no tracking. Set your goals, snack limit, meals, sport and daily routine in your profile.<br><br><b>You can change every value there at any time</b> – nothing is set in stone.", "Todo se guarda solo en tu móvil. Sin cuenta, sin anuncios, sin seguimiento. En el perfil ajustas tus objetivos, límite de snacks, comidas, deporte y rutina.<br><br><b>Puedes cambiar todos los valores ahí cuando quieras</b>: nada es definitivo."] },
 ];
 function tourSheet(then) { cardsSheet("Einführung", TOUR, then); }
 // „Was ist neu“ – nach jedem Update einmal zeigen (neueste Version zuerst). Lebensmittel-Ergänzungen hier nicht eintragen.
 const NEWS = [
+  { v: 81, date: "2026-12-18", cards: [
+    { img: "news/v81-detail.webp", t: ["Woher kommt was?", "Where does it come from?", "¿De dónde viene cada cosa?"], d: ["Tippe auf der Startseite auf <b>Gegessen</b> oder auf einen Nährstoff wie Zucker: Du siehst, welcher Eintrag wie viel beiträgt. Auch beim Bearbeiten eines Eintrags stehen jetzt seine Nährwerte.", "On the home screen, tap <b>Eaten</b> or a nutrient like sugar to see how much each entry adds. Editing an entry now shows its nutrients too.", "En la pantalla de inicio, toca <b>Comido</b> o un nutriente como el azúcar para ver cuánto aporta cada entrada. Al editar una entrada también ves ahora sus nutrientes."] },
+    { icon: "🥞", t: ["Neu im Kochbuch", "New in the cookbook", "Nuevo en el recetario"], d: ["Veganer Kaiserschmarrn und Ofenchampignons mit Knoblauch-Dip – auf Wunsch von euch Tester:innen. Danke fürs Feedback!", "Vegan kaiserschmarrn and oven-baked mushrooms with garlic dip – requested by you testers. Thanks for the feedback!", "Kaiserschmarrn vegano y champiñones al horno con salsa de ajo, a petición de vosotros, los testers. ¡Gracias por el feedback!"] },
+  ] },
   { v: 70, date: "2026-12-16", cards: [
     { img: "news/v70-essen.webp", t: ["Essen mit Extras", "Eat with extras", "Comer con extras"], d: ["Tipp auf ein Gericht im Vorrat: Du kannst die Menge wählen, eine Beilage dazunehmen und alles eintragen, was du noch dazu gegessen hast – z. B. Brot oder Parmesan. Über <b>✏️ Gericht bearbeiten</b> änderst du das Gericht selbst.", "Tap a dish in your pantry: choose the amount, add a side and log anything else you ate with it – like bread or parmesan. <b>✏️ Edit dish</b> lets you change the dish itself.", "Toca un plato de la despensa: elige la cantidad, añade una guarnición y anota todo lo que comiste con él, como pan o parmesano. Con <b>✏️ Editar plato</b> cambias el plato."] },
     { img: "news/v70-gericht.webp", t: ["Freies Gericht – neu sortiert", "Free dish – new layout", "Plato libre, nuevo orden"], d: ["Zuerst die Zutaten, ganz unten die Anzahl der Mahlzeiten. Symbol und Bild wählt Freezit automatisch passend zu den Zutaten – unter <b>✨ Extras</b> kannst du sie ändern oder ein Foto aufnehmen.", "Ingredients first, number of meals at the bottom. Freezit picks the icon and picture to match the ingredients – change them or take a photo under <b>✨ Extras</b>.", "Primero los ingredientes y al final el número de comidas. Freezit elige el icono y la imagen según los ingredientes; cámbialos o haz una foto en <b>✨ Extras</b>."] },
@@ -4859,7 +4911,7 @@ const I18N = {
 // Wort-/Phrasen-Ersatz für zusammengesetzte Texte (wenn kein ganzer Satz passt)
 Object.assign(I18N, {"Snack jetzt essen – ohne zu speichern": ["Eat a snack now – without saving", "Comer un snack ahora, sin guardarlo"], "Snack jetzt essen": ["Eat a snack now", "Comer un snack ahora"], "Jetzt essen": ["Eat now", "Comer ahora"], "Jetzt essen · {0} kcal": ["Eat now · {0} kcal", "Comer ahora · {0} kcal"], "Nur jetzt essen (nicht speichern)": ["Just eat it now (don't save)", "Solo comer ahora (no guardar)"], "Extras": ["Extras", "Extras"], "Symbol, Foto & Bild – sonst automatisch": ["Icon, photo & picture – automatic otherwise", "Icono, foto e imagen; si no, automático"], "Foto aufnehmen oder wählen": ["Take or choose a photo", "Hacer o elegir una foto"], "Wie viele Mahlzeiten sind das?": ["How many meals is this?", "¿Cuántas comidas son?"], "Wie viele Mahlzeiten ergibt das Rezept?": ["How many meals does the recipe make?", "¿Cuántas comidas salen de la receta?"], "Gericht bearbeiten": ["Edit dish", "Editar plato"], "Ich esse": ["I'm eating", "Como"], "Was hast du noch dazu gegessen?": ["What else did you eat with it?", "¿Qué más comiste con ello?"], "Noch etwas dazu": ["Add something else", "Añadir algo más"], "keine Beilage": ["no side", "sin guarnición"], "Menge pro Portion": ["Amount per serving", "Cantidad por ración"], "danach frei": ["left afterwards", "libre después"], "Was hast du dazu gegessen?": ["What did you eat with it?", "¿Qué comiste con ello?"], "Dazu": ["Add", "Añadir"], "Dazu · {0} kcal": ["Add · {0} kcal", "Añadir · {0} kcal"], "Gericht des Tages:": ["Dish of the day:", "Plato del día:"], "Gericht des Tages": ["Dish of the day", "Plato del día"], "Mehr von Emy": ["More from Emy", "Más de Emy"], "Rezepte aus der Community": ["Recipes from the community", "Recetas de la comunidad"], "Einführung": ["Introduction", "Introducción"], "Überspringen": ["Skip", "Saltar"], "Weiter ›": ["Next ›", "Siguiente ›"], "‹ Zurück": ["‹ Back", "‹ Atrás"], "Los geht's": ["Let's go", "¡Vamos!"], "Was ist neu": ["What's new", "Novedades"], "Hilfe": ["Help", "Ayuda"], "Einführung ansehen": ["View introduction", "Ver introducción"], "Was ist neu?": ["What's new?", "¿Qué hay de nuevo?"], "Kurze Einführung (1 Minute)": ["Short introduction (1 minute)", "Introducción breve (1 minuto)"], "Eigene Fotos verwenden?": ["Use your own photos?", "¿Usar tus propias fotos?"], "Die App sieht nur das Foto, das du selbst auswählst oder aufnimmst. Es wird verkleinert und nur auf deinem Handy gespeichert. Im Profil kannst du das jederzeit zurücknehmen.": ["The app only sees the photo you choose or take. It's shrunk and stored only on your phone. You can undo this any time in your profile.", "La app solo ve la foto que eliges o haces. Se reduce y se guarda solo en tu móvil. Puedes revocarlo cuando quieras en el perfil."], "Zustimmen": ["Agree", "Aceptar"], "Nein, danke": ["No, thanks", "No, gracias"]});
 Object.assign(I18N, {"Deine Lieblingsmenschen": ["Your favourite people", "Tus personas favoritas"], "Mehr von": ["More from", "Más de"], "Lieblingsrezepte": ["Favourite recipes", "Recetas favoritas"], "Nicht zum Nachkochen 😉": ["Not for actual cooking 😉", "No es para cocinar de verdad 😉"], "Nicht zum Nachkochen 😉 Hier steht bald ein echtes Rezept.": ["Not for actual cooking 😉 A real recipe will be here soon.", "No es para cocinar de verdad 😉 Pronto habrá aquí una receta real."], "Du willst hier stehen?": ["Want to be featured here?", "¿Quieres aparecer aquí?"], "Schick Emy dein Lieblingsrezept – vielleicht bist du bald hier zu sehen!": ["Send Emy your favourite recipe – maybe you'll be featured here soon!", "Envía a Emy tu receta favorita, ¡quizá pronto aparezcas aquí!"], "Weitere Köch:innen": ["More cooks", "Más cocineros"], "Aus deinen Lieblingsmenschen entfernt": ["Removed from your favourite people", "Eliminado de tus personas favoritas"], "Als Lieblingsmensch gespeichert": ["Saved as a favourite person", "Guardado como persona favorita"], "Zubereitung": ["Method", "Preparación"]});
-Object.assign(I18N, {"Was möchtest du tracken?": ["What do you want to track?", "¿Qué quieres seguir?"], "Snack-Balken auf der Startseite": ["Snack bar on the home screen", "Barra de snacks en inicio"], "Fett": ["Fat", "Grasa"], "Kohlenhydrate": ["Carbs", "Hidratos"], "Zucker": ["Sugar", "Azúcar"], "Ballaststoffe": ["Fibre", "Fibra"], "Salz": ["Salt", "Sal"], "Ziel: mindestens": ["Goal: at least", "Objetivo: mínimo"], "Grenze: höchstens": ["Limit: at most", "Límite: máximo"], "Vorschlag": ["Suggestion", "Sugerencia"], "Nährstoffe": ["Nutrients", "Nutrientes"], "Alles": ["All", "Todo"], "7 T": ["7 d", "7 d"], "30 T": ["30 d", "30 d"], "Grenze": ["Limit", "Límite"], "Ziel": ["Goal", "Objetivo"], "Noch keine Einträge in diesem Zeitraum.": ["No entries in this period yet.", "Aún no hay entradas en este periodo."], "Richtwerte – je nach Produkt kann es abweichen.": ["Guide values – may vary by product.", "Valores orientativos: pueden variar según el producto."], "ca. 30 % deiner kcal": ["about 30 % of your kcal", "aprox. 30 % de tus kcal"], "ca. 50 % deiner kcal": ["about 50 % of your kcal", "aprox. 50 % de tus kcal"], "höchstens 10 % deiner kcal (WHO)": ["at most 10 % of your kcal (WHO)", "como máximo 10 % de tus kcal (OMS)"], "mindestens 30 g am Tag (DGE)": ["at least 30 g a day", "al menos 30 g al día"], "höchstens 6 g am Tag (DGE)": ["at most 6 g a day", "como máximo 6 g al día"], "ca. 1,2–1,6 g pro kg Körpergewicht": ["about 1.2–1.6 g per kg body weight", "aprox. 1,2–1,6 g por kg de peso"]});
+Object.assign(I18N, {"⚖️ Wiegen": ["⚖️ Weigh in", "⚖️ Pesarse"], "KH": ["Carbs", "HC"], "Ballastst.": ["Fibre", "Fibra"], "Heute im Detail": ["Today in detail", "Hoy en detalle"], "Dieser Tag im Detail": ["This day in detail", "Este día en detalle"], "Woher kommt was? Tippe auf einen Eintrag, um ihn zu bearbeiten.": ["Where does it come from? Tap an entry to edit it.", "¿De dónde viene cada cosa? Toca una entrada para editarla."], "von": ["of", "de"], "(Ziel)": ["(goal)", "(objetivo)"], "(Grenze)": ["(limit)", "(límite)"], "Ohne Nährwerte (nicht mitgezählt):": ["No nutrient data (not counted):", "Sin valores nutricionales (no contados):"], "Einige Werte sind aus Name und kcal geschätzt.": ["Some values are estimated from name and kcal.", "Algunos valores se estiman a partir del nombre y las kcal."], "≈ aus Name und kcal geschätzt": ["≈ estimated from name and kcal", "≈ estimado a partir del nombre y las kcal"], "Für diesen Eintrag sind keine Nährwerte bekannt.": ["No nutrient data known for this entry.", "No se conocen valores nutricionales para esta entrada."], "Limit 0 · ändern ›": ["Limit 0 · change ›", "Límite 0 · cambiar ›"], "Dein Snack-Limit steht auf 0.": ["Your snack limit is set to 0.", "Tu límite de snacks está en 0."], "Im Profil ändern ›": ["Change in profile ›", "Cambiar en el perfil ›"], "Was möchtest du tracken?": ["What do you want to track?", "¿Qué quieres seguir?"], "Snack-Balken auf der Startseite": ["Snack bar on the home screen", "Barra de snacks en inicio"], "Fett": ["Fat", "Grasa"], "Kohlenhydrate": ["Carbs", "Hidratos"], "Zucker": ["Sugar", "Azúcar"], "Ballaststoffe": ["Fibre", "Fibra"], "Salz": ["Salt", "Sal"], "Ziel: mindestens": ["Goal: at least", "Objetivo: mínimo"], "Grenze: höchstens": ["Limit: at most", "Límite: máximo"], "Vorschlag": ["Suggestion", "Sugerencia"], "Nährstoffe": ["Nutrients", "Nutrientes"], "Alles": ["All", "Todo"], "7 T": ["7 d", "7 d"], "30 T": ["30 d", "30 d"], "Grenze": ["Limit", "Límite"], "Ziel": ["Goal", "Objetivo"], "Noch keine Einträge in diesem Zeitraum.": ["No entries in this period yet.", "Aún no hay entradas en este periodo."], "Richtwerte – je nach Produkt kann es abweichen.": ["Guide values – may vary by product.", "Valores orientativos: pueden variar según el producto."], "ca. 30 % deiner kcal": ["about 30 % of your kcal", "aprox. 30 % de tus kcal"], "ca. 50 % deiner kcal": ["about 50 % of your kcal", "aprox. 50 % de tus kcal"], "höchstens 10 % deiner kcal (WHO)": ["at most 10 % of your kcal (WHO)", "como máximo 10 % de tus kcal (OMS)"], "mindestens 30 g am Tag (DGE)": ["at least 30 g a day", "al menos 30 g al día"], "höchstens 6 g am Tag (DGE)": ["at most 6 g a day", "como máximo 6 g al día"], "ca. 1,2–1,6 g pro kg Körpergewicht": ["about 1.2–1.6 g per kg body weight", "aprox. 1,2–1,6 g por kg de peso"]});
 Object.assign(I18N, {"Name oder @Profil suchen": ["Search name or @profile", "Buscar nombre o @perfil"], "Niemand gefunden.": ["No one found.", "No se ha encontrado a nadie."]});
 Object.assign(I18N, {"2 Wo.": ["2 wk", "2 sem"], "3 Wo.": ["3 wk", "3 sem"], "1 Mon.": ["1 mo", "1 mes"], "2 Mon.": ["2 mo", "2 meses"], "Starttag": ["Start day", "Día de inicio"], "Dein Starttag": ["Your start day", "Tu día de inicio"], "Wähle das Datum, ab dem gerechnet werden soll – z. B. den Beginn deiner Diät. Du findest es auch im Profil.": ["Pick the date to count from – e.g. when your diet began. You'll also find it in your profile.", "Elige la fecha desde la que contar, p. ej. el inicio de tu dieta. También está en tu perfil."], "z. B. Beginn deiner Diät – ab hier rechnet die Fett-Bilanz": ["e.g. when your diet began – the fat balance counts from here", "p. ej. el inicio de tu dieta: el balance de grasa cuenta desde aquí"], "Starttag gespeichert": ["Start day saved", "Día de inicio guardado"], "Starttag entfernt": ["Start day removed", "Día de inicio eliminado"], "In diesem Zeitraum gibt es noch keine ganzen Tage mit Einträgen.": ["There are no full days with entries in this period yet.", "Aún no hay días completos con entradas en este periodo."]});
 Object.assign(I18N, {"Für {0} % der kcal liegen Nährwerte vor – die Werte mit ≥ sind also mindestens so hoch. Eigene Lebensmittel und Einträge von vor dem Update haben noch keine.": ["Nutrient values are available for {0} % of the kcal – so values marked ≥ are at least this high. Your own foods and entries from before the update don't have any yet.", "Hay valores nutricionales para el {0} % de las kcal, así que los valores con ≥ son como mínimo así de altos. Tus alimentos propios y las entradas de antes de la actualización aún no tienen."], "Die Verteilung oben bezieht sich nur auf die Einträge mit Nährwerten.": ["The split above only covers entries with nutrient values.", "El reparto de arriba solo tiene en cuenta las entradas con valores nutricionales."]});
@@ -5158,8 +5210,16 @@ function navBack() {
 }
 try { history.replaceState({ nv: "base" }, ""); history.pushState({ nv: "trap" }, ""); } catch (e) {}
 addEventListener("popstate", () => { if (navBack()) { try { history.pushState({ nv: "trap" }, ""); } catch (e) {} } else history.back(); });
-function drawHistSettings() { $("#setGoal").value = S.goal; $("#setProt").value = S.prot; $("#setSnack").value = S.snackLimit; $("#setTarget").value = S.target ?? ""; $("#setCycle").value = S.cycleStart || ""; $("#setCycle").max = curDay; $("#setCycLen").value = S.cycleLen; $("#setHeight").value = S.height; $("#setBirth").value = S.birthY; }
+// Einstellungsfelder füllen – aber nie das Feld, in dem gerade getippt wird (sonst springt der Cursor ans Ende)
+function fillSetFields() {
+  const set = (id, v) => { const el = $(id); if (el && el !== document.activeElement) el.value = v; };
+  set("#setGoal", S.goal); set("#setProt", S.prot); set("#setSnack", S.snackLimit); set("#setTarget", S.target ?? ""); set("#setCycle", S.cycleStart || ""); $("#setCycle").max = curDay;
+  set("#setCycLen", S.cycleLen); set("#setHeight", S.height); set("#setBirth", S.birthY);
+}
+function drawHistSettings() { fillSetFields(); }
 document.addEventListener("click", e => { if (e.target.closest("[data-open-profile]") || e.target.closest("#btnProfile")) openProfile(); });
+document.addEventListener("click", e => { if (!e.target.closest("[data-open-snack]")) return; e.stopPropagation(); openProfile(); // direkt zum Snack-Limit
+  setTimeout(() => { const i = $("#setSnack"); if (!i) return; const ab = i.closest(".accbody"); if (ab?.hidden) ab.previousElementSibling?.click(); i.scrollIntoView({ block: "center", behavior: "smooth" }); i.classList.add("flash"); setTimeout(() => i.classList.remove("flash"), 2200); }, 250); }, true);
 wireProfile();
 window.__nuvio = { get foods() { return FOODS_RAW; }, get cats() { return FOOD_CATS; }, get recipes() { return REC_TEMPLATES; }, ingInfo: n => ingInfo(n), compose: (x, r) => composeArt(x, r), parts: (x) => dishParts(x), search: q => foodSearch(q).slice(0, 6).map(f => f.n) }; // für Tests
 // Profil: Abschnitte zum Aufklappen (Sprache bleibt immer offen)
@@ -5190,9 +5250,12 @@ let setT;
     saveS(); renderToday(); renderSnacks(); drawHist(); updateGoalInfo();
   }, 700);
 }));
+// beim Verlassen ungültige Eingaben auf den gespeicherten Wert zurücksetzen
+["#setGoal", "#setProt", "#setSnack", "#setHeight", "#setBirth", "#setTarget", "#setCycle", "#setCycLen"].forEach(s => $(s).addEventListener("blur", () => setTimeout(fillSetFields, 800)));
 
 $("#rangeSeg").addEventListener("click", e => { const b = e.target.closest("[data-range]"); if (!b) return; histRange = +b.dataset.range; $("#rangeSeg").querySelectorAll("button").forEach(x => x.classList.toggle("act", x === b)); drawHist(); });
 $("#btnWeight").onclick = weightSheet;
+$("#pfWeighNow").onclick = () => weightSheet();
 $("#btnQuickTake").onclick = openFridge;
 function setViewDay(key) {
   if (key > curDay) key = curDay;
